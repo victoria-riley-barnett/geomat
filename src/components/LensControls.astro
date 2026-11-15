@@ -1,0 +1,42 @@
+---
+import type { BaseKey } from '../lib/lenses';
+import { BASEMAPS, OVERLAYS } from '../lib/lenses';
+
+interface Props {
+  base: BaseKey;
+  overlays: string[];
+}
+---
+
+<fieldset class="group">
+  <legend class="eyebrow">Basemap</legend>
+  <div class="pills">
+    {
+      BASEMAPS.map((basemap) => (
+        <label class="pill" title={basemap.hint}>
+          <input type="radio" name="base" value={basemap.key} checked={basemap.key === Astro.props.base} />
+          <span>{basemap.label}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
+
+<fieldset class="group">
+  <legend class="eyebrow">Layers</legend>
+  <div class="pills">
+    {
+      OVERLAYS.map((overlay) => (
+        <label class="pill" data-tone={overlay.key} title={overlay.hint}>
+          <input
+            type="checkbox"
+            data-overlay={overlay.key}
+            checked={Astro.props.overlays.includes(overlay.key)}
+          />
+          <span class="pill-dot" aria-hidden="true" />
+          <span>{overlay.label}</span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

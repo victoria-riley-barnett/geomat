@@ -1,0 +1,71 @@
+---
+import 'maplibre-gl/dist/maplibre-gl.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Canonical URL for this view; period pages point at themselves. */
+  canonical: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const repo = 'https://github.com/victoria-riley-barnett/geomat';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${Astro.site}og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="atlas" data-reader="open">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          geomat
+        </a>
+        <p class="tagline">Historical geography as an argument you can navigate.</p>
+        <nav class="topbar-nav" aria-label="Project">
+          <button class="reader-toggle" type="button" aria-controls="reader">
+            Read
+          </button>
+          <a href="/api/atlas">API</a>
+          <a href={repo} rel="noopener">Source</a>
+        </nav>
+      </header>
+
+      <main class="stage">
+        <div class="map-wrap">
+          <div id="map" aria-label="Map of historical boundaries"></div>
+          <p class="map-meter" id="map-meter" aria-live="off"></p>
+          <div class="map-status" id="map-status" role="status" aria-live="polite" data-state="loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <strong>Loading map</strong>
+            <span>Fetching basemap tiles</span>
+          </div>
+        </div>
+        <slot />
+      </main>
+
+      <footer class="rail">
+        <slot name="rail" />
+      </footer>
+    </div>
+
+    <script>
+      import '../scripts/atlas';
+    </script>
+  </body>
+</html>

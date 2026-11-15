@@ -1,0 +1,72 @@
+---
+import { formatBytes } from '../lib/atlas-data';
+import type { ReaderItem } from '../lib/content';
+import Provenance from './Provenance.astro';
+
+interface Props {
+  items: ReaderItem[];
+  activeSlug: string;
+}
+
+const { items, activeSlug } = Astro.props;
+---
+
+<aside class="reader" id="reader" aria-label="Commentary on the selected period">
+  {
+    items.map(({ view, Body }) => (
+      <article class="reader-article" data-slug={view.slug} hidden={view.slug !== activeSlug}>
+        <header class="reader-head">
+          <p class="eyebrow">{view.year}</p>
+          <h1 class="reader-title">{view.label}</h1>
+          <p class="reader-year">
+            <span>Borders</span>
+            <Provenance kind={view.boundaries.kind} identicalTo={view.boundaries.identicalTo} />
+          </p>
+          <p class="reader-summary">{view.summary}</p>
+        </header>
+
+        <div class="prose">
+          <Body />
+        </div>
+
+        <section class="evidence" aria-label={`Data behind ${view.year}`}>
+          <dl class="evidence">
+            <div class="evidence-row">
+              <dt>Borders</dt>
+              <dd>
+                {view.boundaries.facts ? (
+                  <>
+                    <strong>{view.boundaries.facts.features}</strong> features ·{' '}
+                    {formatBytes(view.boundaries.facts.bytes)} · {view.boundaries.source}
+                  </>
+                ) : (
+                  'No geometry available'
+                )}
+              </dd>
+            </div>
+            <div class="evidence-row">
+              <dt>Capitals</dt>
+              <dd>
+                {view.capitals.facts ? (
+                  <>
+                    <strong>{view.capitals.facts.features}</strong> points ·{' '}
+                    <Provenance kind={view.capitals.kind} identicalTo={view.capitals.identicalTo} />{' '}
+                    {view.capitals.source}
+                  </>
+                ) : (
+                  'No geometry available'
+                )}
+              </dd>
+            </div>
+          </dl>
+          {view.boundaries.note && <p class="evidence-note">{view.boundaries.note}</p>}
+          {view.capitals.note && <p class="evidence-note">{view.capitals.note}</p>}
+        </section>
+
+        <a class="api-chip" href={`/api/period/${view.year}`}>
+          /api/period/{view.year}
+        </a>
+      </article>
+    ))
+  }
+</aside>

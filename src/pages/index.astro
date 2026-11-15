@@ -1,0 +1,34 @@
+---
+import Atlas from '../layouts/Atlas.astro';
+import Reader from '../components/Reader.astro';
+import Timeline from '../components/Timeline.astro';
+import LensControls from '../components/LensControls.astro';
+import { periodViews } from '../lib/atlas-data';
+import { loadReaderItems, atlasPayload } from '../lib/content';
+import { parseBase, parseOverlays } from '../lib/lenses';
+
+export const prerender = true;
+
+const items = await loadReaderItems();
+const active = periodViews[periodViews.length - 1]!;
+const base = parseBase(null);
+const overlays = parseOverlays(null);
+const payload = atlasPayload({ activeSlug: active.slug, base, overlays });
+---
+
+<Atlas
+  title="geomat — a historical-geography atlas"
+  description="Historical borders, capital concentration and world-systems argument for Central Europe, 1450 to 1980. Every period shows its sources."
+  canonical={new URL('/', Astro.site).href}
+>
+  <Reader items={items} activeSlug={active.slug} />
+
+  <Fragment slot="rail">
+    <Timeline activeSlug={active.slug} />
+    <div class="rail-groups">
+      <LensControls base={base} overlays={overlays} />
+    </div>
+  </Fragment>
+</Atlas>
+
+<script type="application/json" id="atlas-data" set:html={payload} />

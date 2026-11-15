@@ -1,0 +1,45 @@
+---
+import Atlas from '../../layouts/Atlas.astro';
+import Reader from '../../components/Reader.astro';
+import Timeline from '../../components/Timeline.astro';
+import LensControls from '../../components/LensControls.astro';
+import { periodViews, type PeriodView } from '../../lib/atlas-data';
+import { loadReaderItems, atlasPayload } from '../../lib/content';
+import { parseBase, parseOverlays } from '../../lib/lenses';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return periodViews.map((view) => ({
+    params: { year: String(view.year) },
+    props: { view },
+  }));
+}
+
+interface Props {
+  view: PeriodView;
+}
+
+const { view } = Astro.props;
+const items = await loadReaderItems();
+const base = parseBase(null);
+const overlays = parseOverlays(null);
+const payload = atlasPayload({ activeSlug: view.slug, base, overlays });
+---
+
+<Atlas
+  title={`${view.label} (${view.year}) — geomat`}
+  description={`${view.summary} Borders for ${view.year}: ${view.boundaries.kind}. ${view.boundaries.source}.`}
+  canonical={new URL(`/period/${view.year}`, Astro.site).href}
+>
+  <Reader items={items} activeSlug={view.slug} />
+
+  <Fragment slot="rail">
+    <Timeline activeSlug={view.slug} />
+    <div class="rail-groups">
+      <LensControls base={base} overlays={overlays} />
+    </div>
+  </Fragment>
+</Atlas>
+
+<script type="application/json" id="atlas-data" set:html={payload} />

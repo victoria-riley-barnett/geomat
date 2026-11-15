@@ -1,0 +1,235 @@
+{
+  "generatedAt": "2026-11-15T20:15:25.065Z",
+  "files": {
+    "boundaries/1450": {
+      "features": 291,
+      "bytes": 1339178,
+      "sha256": "e59ac978dc158440",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683560076
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "boundaries/1650": {
+      "features": 778,
+      "bytes": 1650785,
+      "sha256": "89a02480ed0287cf",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683535938
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "boundaries/1815": {
+      "features": 436,
+      "bytes": 2413431,
+      "sha256": "62afcd6e3f1f598a",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683535938
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "boundaries/1880": {
+      "features": 236,
+      "bytes": 1302635,
+      "sha256": "af5cbc211a19cb7c",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683535938
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "boundaries/1914": {
+      "features": 177,
+      "bytes": 1473703,
+      "sha256": "3909ac0c6e089efb",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683535938
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "boundaries/1938": {
+      "features": 254,
+      "bytes": 1618903,
+      "sha256": "ba7689bec8241448",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683535938
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "boundaries/1960": {
+      "features": 197,
+      "bytes": 1489991,
+      "sha256": "e51fe415a22632b1",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683535938
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "boundaries/1980": {
+      "features": 197,
+      "bytes": 1489991,
+      "sha256": "e51fe415a22632b1",
+      "bbox": [
+        -180,
+        -90,
+        180,
+        83.57906683535938
+      ],
+      "geometryTypes": [
+        "MultiPolygon"
+      ]
+    },
+    "capital/1450": {
+      "features": 10,
+      "bytes": 2936,
+      "sha256": "3f59ecb5e7f1bced",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        28.9784,
+        53.5511
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "capital/1870": {
+      "features": 10,
+      "bytes": 2967,
+      "sha256": "6be20cd7cc8e181c",
+      "bbox": [
+        -0.1276,
+        41.9028,
+        37.6173,
+        59.9343
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "capital/1960": {
+      "features": 111,
+      "bytes": 44145,
+      "sha256": "8c831ff63e43610d",
+      "bbox": [
+        -99.1276,
+        -41.2865,
+        178.399,
+        64.1353
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "capital/1980": {
+      "features": 163,
+      "bytes": 86396,
+      "sha256": "c37ca64443d0bb1d",
+      "bbox": [
+        -175.216,
+        -41.2865,
+        179.089567,
+        64.1836
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "trade/railways": {
+      "features": 3,
+      "bytes": 1295,
+      "sha256": "e54cb539aa5220d8",
+      "bbox": [
+        13.77,
+        45.3,
+        23,
+        48.21
+      ],
+      "geometryTypes": [
+        "LineString"
+      ]
+    },
+    "trade/routes": {
+      "features": 3,
+      "bytes": 1311,
+      "sha256": "ecebcefc7efbb400",
+      "bbox": [
+        13.4,
+        45.4,
+        20.5,
+        48.2
+      ],
+      "geometryTypes": [
+        "LineString"
+      ]
+    },
+    "urban/cities": {
+      "features": 5,
+      "bytes": 2307,
+      "sha256": "0f6cee105341a715",
+      "bbox": [
+        18.23,
+        46.07,
+        21.63,
+        48.1
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "production/sites": {
+      "features": 6,
+      "bytes": 2204,
+      "sha256": "361a2fb8859550e5",
+      "bbox": [
+        17.63,
+        46.07,
+        20.78,
+        48.1
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    }
+  },
+  "duplicates": [
+    [
+      "boundaries/1960",
+      "boundaries/1980"
+    ]
+  ]
+}

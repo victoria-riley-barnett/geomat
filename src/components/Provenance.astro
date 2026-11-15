@@ -1,0 +1,28 @@
+---
+import type { ProvenanceKind } from '../lib/periods';
+
+interface Props {
+  kind: ProvenanceKind;
+  /** Set when the file is byte-identical to another period's file. */
+  identicalTo?: string[];
+}
+
+const { kind, identicalTo = [] } = Astro.props;
+const label =
+  kind === 'dataset' ? 'surveyed' : kind === 'proxy' ? 'proxy' : 'missing';
+const title =
+  kind === 'dataset'
+    ? 'A survey for this exact year backs this layer.'
+    : kind === 'proxy'
+      ? 'A neighbouring year stands in for this period.'
+      : 'No data covers this period.';
+---
+
+<span class="badge" data-kind={kind} title={title}>{label}</span>
+{
+  identicalTo.length > 0 && (
+    <span class="badge" data-kind="proxy" title="The source file is byte-identical to another year">
+      same file as {identicalTo.join(', ')}
+    </span>
+  )
+}

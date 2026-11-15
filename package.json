@@ -1,21 +1,27 @@
 {
   "name": "geomat",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "typescript": "~5.9.3",
-    "vite": "^7.2.4"
+    "manifest": "node scripts/atlas-manifest.mjs",
+    "dev": "pnpm manifest && astro dev",
+    "build": "pnpm manifest && astro build",
+    "preview": "pnpm build && wrangler dev",
+    "check": "pnpm manifest && astro check",
+    "test": "vitest run",
+    "deploy": "pnpm build && wrangler deploy"
   },
   "dependencies": {
-    "@types/three": "^0.186.0",
-    "lil-gui": "^0.21.0",
-    "maplibre-gl": "^5.14.0",
-    "three": "^0.186.1"
+    "@astrojs/cloudflare": "^14.4.8",
+    "astro": "^7.4.12",
+    "maplibre-gl": "^5.24.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/geojson": "^7946.0.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0",
+    "wrangler": "^4.42.0"
   }
 }

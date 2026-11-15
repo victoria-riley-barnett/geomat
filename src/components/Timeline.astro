@@ -1,0 +1,48 @@
+---
+import { periods } from '../lib/periods';
+
+interface Props {
+  activeSlug: string;
+}
+
+const { activeSlug } = Astro.props;
+const activeIndex = Math.max(0, periods.findIndex((period) => period.slug === activeSlug));
+const active = periods[activeIndex]!;
+const fill = (activeIndex / (periods.length - 1)) * 100;
+---
+
+<div class="scrubber">
+  <div class="scrubber-head">
+    <p class="eyebrow">Period</p>
+    <span class="scrubber-readout" id="period-readout">{active.year} — {active.label}</span>
+  </div>
+  <input
+    class="input-range"
+    id="period-range"
+    type="range"
+    min="0"
+    max={periods.length - 1}
+    step="1"
+    value={activeIndex}
+    style={`--fill: ${fill}%`}
+    aria-label="Historical period"
+    aria-valuetext={`${active.year}, ${active.label}`}
+  />
+  <ol class="ticks">
+    {
+      periods.map((period) => (
+        <li>
+          <button
+            type="button"
+            class="tick"
+            data-slug={period.slug}
+            aria-current={period.slug === activeSlug ? 'true' : 'false'}
+            title={`${period.year} — ${period.label}`}
+          >
+            {period.year}
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</div>
