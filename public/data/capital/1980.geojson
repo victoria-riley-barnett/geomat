@@ -14,14 +14,9 @@
         "name": "Tirane",
         "country": "Albania",
         "iso3": "ALB",
-        "region": "Europe & Central Asia",
-        "economic_weight": 4.693,
+        "economic_weight": 4.69,
         "gdp_usd": 1578102105.26316,
-        "gdp_norm": 4.693,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -37,14 +32,9 @@
         "name": "Algiers",
         "country": "Algeria",
         "iso3": "DZA",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
         "economic_weight": 7.02,
         "gdp_usd": 42345829079.2062,
-        "gdp_norm": 7.02,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -60,14 +50,9 @@
         "name": "Andorra la Vella",
         "country": "Andorra",
         "iso3": "AND",
-        "region": "Europe & Central Asia",
         "economic_weight": 3.8,
         "gdp_usd": 446377776.798001,
-        "gdp_norm": 3.8,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -83,14 +68,9 @@
         "name": "Luanda",
         "country": "Angola",
         "iso3": "AGO",
-        "region": "Sub-Saharan Africa ",
         "economic_weight": 5.63,
-        "gdp_usd": 5930503400.96263,
-        "gdp_norm": 5.63,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "gdp_usd": 5930503400.9626,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -106,14 +86,9 @@
         "name": "Saint John's",
         "country": "Antigua and Barbuda",
         "iso3": "ATG",
-        "region": "Latin America & Caribbean ",
         "economic_weight": 2.94,
         "gdp_usd": 132451851.851852,
-        "gdp_norm": 2.94,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -129,14 +104,9 @@
         "name": "Buenos Aires",
         "country": "Argentina",
         "iso3": "ARG",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 7.443,
+        "economic_weight": 7.44,
         "gdp_usd": 76961923741.0701,
-        "gdp_norm": 7.443,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -152,14 +122,9 @@
         "name": "Canberra",
         "country": "Australia",
         "iso3": "AUS",
-        "region": "East Asia & Pacific",
-        "economic_weight": 7.916,
+        "economic_weight": 7.92,
         "gdp_usd": 150200557103.064,
-        "gdp_norm": 7.916,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -175,14 +140,9 @@
         "name": "Vienna",
         "country": "Austria",
         "iso3": "AUT",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.486,
+        "economic_weight": 7.49,
         "gdp_usd": 81737498404.5948,
-        "gdp_norm": 7.486,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -198,14 +158,9 @@
         "name": "Nassau",
         "country": "Bahamas, The",
         "iso3": "BHS",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 4.575,
+        "economic_weight": 4.58,
         "gdp_usd": 1335300000,
-        "gdp_norm": 4.575,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -221,14 +176,9 @@
         "name": "Manama",
         "country": "Bahrain",
         "iso3": "BHR",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 5.256,
+        "economic_weight": 5.26,
         "gdp_usd": 3493834468.02865,
-        "gdp_norm": 5.256,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -244,14 +194,9 @@
         "name": "Dhaka",
         "country": "Bangladesh",
         "iso3": "BGD",
-        "region": "South Asia",
-        "economic_weight": 6.421,
+        "economic_weight": 6.42,
         "gdp_usd": 18138049095.6072,
-        "gdp_norm": 6.421,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -267,14 +212,9 @@
         "name": "Bridgetown",
         "country": "Barbados",
         "iso3": "BRB",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 4.379,
+        "economic_weight": 4.38,
         "gdp_usd": 1012280614.52792,
-        "gdp_norm": 4.379,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -290,14 +230,9 @@
         "name": "Brussels",
         "country": "Belgium",
         "iso3": "BEL",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.796,
+        "economic_weight": 7.8,
         "gdp_usd": 126829314388.191,
-        "gdp_norm": 7.796,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -313,14 +248,9 @@
         "name": "Belmopan",
         "country": "Belize",
         "iso3": "BLZ",
-        "region": "Latin America & Caribbean ",
         "economic_weight": 3.41,
         "gdp_usd": 257400000,
-        "gdp_norm": 3.41,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -336,14 +266,9 @@
         "name": "Porto-Novo",
         "country": "Benin",
         "iso3": "BEN",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.611,
+        "economic_weight": 4.61,
         "gdp_usd": 1405251846.54048,
-        "gdp_norm": 4.611,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -359,14 +284,9 @@
         "name": "Hamilton",
         "country": "Bermuda",
         "iso3": "BMU",
-        "region": "North America",
-        "economic_weight": 4.025,
+        "economic_weight": 4.02,
         "gdp_usd": 613299968,
-        "gdp_norm": 4.025,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -382,14 +302,9 @@
         "name": "Thimphu",
         "country": "Bhutan",
         "iso3": "BTN",
-        "region": "South Asia",
         "economic_weight": 2.92,
         "gdp_usd": 128669200.916451,
-        "gdp_norm": 2.92,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -405,14 +320,9 @@
         "name": "La Paz",
         "country": "Bolivia",
         "iso3": "BOL",
-        "region": "Latin America & Caribbean ",
         "economic_weight": 5.44,
         "gdp_usd": 4537479608.48287,
-        "gdp_norm": 5.44,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -428,14 +338,9 @@
         "name": "Gaborone",
         "country": "Botswana",
         "iso3": "BWA",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.412,
+        "economic_weight": 4.41,
         "gdp_usd": 1060889703.75374,
-        "gdp_norm": 4.412,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -451,14 +356,9 @@
         "name": "Brasilia",
         "country": "Brazil",
         "iso3": "BRA",
-        "region": "Latin America & Caribbean ",
         "economic_weight": 8.24,
         "gdp_usd": 237393489892.637,
-        "gdp_norm": 8.24,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -474,14 +374,9 @@
         "name": "Bandar Seri Begawan",
         "country": "Brunei Darussalam",
         "iso3": "BRN",
-        "region": "East Asia & Pacific",
-        "economic_weight": 6.054,
+        "economic_weight": 6.05,
         "gdp_usd": 10795432293.6119,
-        "gdp_norm": 6.054,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -497,14 +392,9 @@
         "name": "Sofia",
         "country": "Bulgaria",
         "iso3": "BGR",
-        "region": "Europe & Central Asia",
-        "economic_weight": 6.484,
-        "gdp_usd": 19839230769.2308,
-        "gdp_norm": 6.484,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 6.49,
+        "gdp_usd": 20039544133.0458,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -520,14 +410,9 @@
         "name": "Ouagadougou",
         "country": "Burkina Faso",
         "iso3": "BFA",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.835,
+        "economic_weight": 4.84,
         "gdp_usd": 1928719888.20688,
-        "gdp_norm": 4.835,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -543,14 +428,9 @@
         "name": "Bujumbura",
         "country": "Burundi",
         "iso3": "BDI",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.311,
+        "economic_weight": 4.31,
         "gdp_usd": 919726666.666667,
-        "gdp_norm": 4.311,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -566,14 +446,9 @@
         "name": "Praia",
         "country": "Cabo Verde",
         "iso3": "CPV",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 2.991,
+        "economic_weight": 2.99,
         "gdp_usd": 142246815.345007,
-        "gdp_norm": 2.991,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -589,14 +464,9 @@
         "name": "Phnom Penh",
         "country": "Cambodia",
         "iso3": "KHM",
-        "region": "East Asia & Pacific",
-        "economic_weight": 4.162,
+        "economic_weight": 4.16,
         "gdp_usd": 744384129.707563,
-        "gdp_norm": 4.162,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -612,14 +482,9 @@
         "name": "Yaounde",
         "country": "Cameroon",
         "iso3": "CMR",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.713,
+        "economic_weight": 5.71,
         "gdp_usd": 6674569046.6832,
-        "gdp_norm": 5.713,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -635,14 +500,9 @@
         "name": "Ottawa",
         "country": "Canada",
         "iso3": "CAN",
-        "region": "North America",
-        "economic_weight": 8.343,
+        "economic_weight": 8.34,
         "gdp_usd": 274776566028.053,
-        "gdp_norm": 8.343,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -658,14 +518,9 @@
         "name": "Bangui",
         "country": "Central African Republic",
         "iso3": "CAF",
-        "region": "Sub-Saharan Africa ",
         "economic_weight": 4.21,
         "gdp_usd": 797048198.534875,
-        "gdp_norm": 4.21,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -681,14 +536,9 @@
         "name": "N'Djamena",
         "country": "Chad",
         "iso3": "TCD",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.393,
+        "economic_weight": 4.39,
         "gdp_usd": 1033002403.85304,
-        "gdp_norm": 4.393,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -704,14 +554,9 @@
         "name": "Santiago",
         "country": "Chile",
         "iso3": "CHL",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 6.767,
+        "economic_weight": 6.77,
         "gdp_usd": 29586676576.0951,
-        "gdp_norm": 6.767,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -727,14 +572,9 @@
         "name": "Beijing",
         "country": "China",
         "iso3": "CHN",
-        "region": "East Asia & Pacific",
-        "economic_weight": 8.088,
+        "economic_weight": 8.09,
         "gdp_usd": 191487500000,
-        "gdp_norm": 8.088,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -750,14 +590,9 @@
         "name": "Bogota",
         "country": "Colombia",
         "iso3": "COL",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 6.853,
+        "economic_weight": 6.85,
         "gdp_usd": 33400735644.0481,
-        "gdp_norm": 6.853,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -773,14 +608,9 @@
         "name": "Moroni",
         "country": "Comoros",
         "iso3": "COM",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 3.371,
+        "economic_weight": 3.37,
         "gdp_usd": 243390495.918962,
-        "gdp_norm": 3.371,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -796,14 +626,9 @@
         "name": "Kinshasa",
         "country": "Congo, Dem. Rep.",
         "iso3": "COD",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 6.257,
+        "economic_weight": 6.26,
         "gdp_usd": 14394927494.8647,
-        "gdp_norm": 6.257,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -819,14 +644,9 @@
         "name": "Brazzaville",
         "country": "Congo, Rep.",
         "iso3": "COG",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.748,
+        "economic_weight": 4.75,
         "gdp_usd": 1705796852.89473,
-        "gdp_norm": 4.748,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -842,14 +662,9 @@
         "name": "San Jose",
         "country": "Costa Rica",
         "iso3": "CRI",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.485,
+        "economic_weight": 5.48,
         "gdp_usd": 4831447001.16686,
-        "gdp_norm": 5.485,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -865,14 +680,9 @@
         "name": "Yamoussoukro",
         "country": "Cote d'Ivoire",
         "iso3": "CIV",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 6.012,
+        "economic_weight": 6.01,
         "gdp_usd": 10175617609.0962,
-        "gdp_norm": 6.012,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -888,14 +698,9 @@
         "name": "Havana",
         "country": "Cuba",
         "iso3": "CUB",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 6.487,
+        "economic_weight": 6.49,
         "gdp_usd": 19912889861.1111,
-        "gdp_norm": 6.487,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -911,14 +716,9 @@
         "name": "Nicosia",
         "country": "Cyprus",
         "iso3": "CYP",
-        "region": "Europe & Central Asia",
-        "economic_weight": 4.913,
+        "economic_weight": 4.91,
         "gdp_usd": 2154311276.94859,
-        "gdp_norm": 4.913,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -934,14 +734,9 @@
         "name": "Copenhagen",
         "country": "Denmark",
         "iso3": "DNK",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.384,
+        "economic_weight": 7.38,
         "gdp_usd": 70811287815.6106,
-        "gdp_norm": 7.384,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -957,14 +752,9 @@
         "name": "Roseau",
         "country": "Dominica",
         "iso3": "DMA",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 2.517,
+        "economic_weight": 2.52,
         "gdp_usd": 72804653.3333333,
-        "gdp_norm": 2.517,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -980,14 +770,9 @@
         "name": "Santo Domingo",
         "country": "Dominican Republic",
         "iso3": "DOM",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.723,
+        "economic_weight": 5.72,
         "gdp_usd": 6761300000,
-        "gdp_norm": 5.723,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1003,14 +788,9 @@
         "name": "Quito",
         "country": "Ecuador",
         "iso3": "ECU",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 6.411,
+        "economic_weight": 6.41,
         "gdp_usd": 17881508242.4481,
-        "gdp_norm": 6.411,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1026,14 +806,9 @@
         "name": "Cairo",
         "country": "Egypt, Arab Rep.",
         "iso3": "EGY",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 6.547,
+        "economic_weight": 6.55,
         "gdp_usd": 21669908176.3889,
-        "gdp_norm": 6.547,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1049,14 +824,9 @@
         "name": "San Salvador",
         "country": "El Salvador",
         "iso3": "SLV",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.272,
+        "economic_weight": 5.27,
         "gdp_usd": 3573959900,
-        "gdp_norm": 5.272,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1072,14 +842,9 @@
         "name": "Malabo",
         "country": "Equatorial Guinea",
         "iso3": "GNQ",
-        "region": "Sub-Saharan Africa ",
         "economic_weight": 2.26,
         "gdp_usd": 50642880.7737503,
-        "gdp_norm": 2.26,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1095,14 +860,9 @@
         "name": "Mbabane",
         "country": "Eswatini",
         "iso3": "SWZ",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 3.937,
+        "economic_weight": 3.94,
         "gdp_usd": 541976852.577057,
-        "gdp_norm": 3.937,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1118,14 +878,9 @@
         "name": "Addis Ababa",
         "country": "Ethiopia",
         "iso3": "ETH",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.748,
+        "economic_weight": 5.75,
         "gdp_usd": 7012585454.10628,
-        "gdp_norm": 5.748,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1141,14 +896,9 @@
         "name": "Torshavn",
         "country": "Faroe Islands",
         "iso3": "FRO",
-        "region": "Europe & Central Asia",
         "economic_weight": 3.87,
         "gdp_usd": 493014300.005217,
-        "gdp_norm": 3.87,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1164,14 +914,9 @@
         "name": "Suva",
         "country": "Fiji",
         "iso3": "FJI",
-        "region": "East Asia & Pacific",
-        "economic_weight": 4.501,
+        "economic_weight": 4.5,
         "gdp_usd": 1202618816.20852,
-        "gdp_norm": 4.501,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1187,14 +932,9 @@
         "name": "Helsinki",
         "country": "Finland",
         "iso3": "FIN",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.188,
+        "economic_weight": 7.19,
         "gdp_usd": 53649984061.205,
-        "gdp_norm": 7.188,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1210,14 +950,9 @@
         "name": "Paris",
         "country": "France",
         "iso3": "FRA",
-        "region": "Europe & Central Asia",
-        "economic_weight": 8.999,
+        "economic_weight": 9.0,
         "gdp_usd": 694529183483.39,
-        "gdp_norm": 8.999,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1233,14 +968,9 @@
         "name": "Papeete",
         "country": "French Polynesia",
         "iso3": "PYF",
-        "region": "East Asia & Pacific",
-        "economic_weight": 4.567,
+        "economic_weight": 4.57,
         "gdp_usd": 1320416024.95218,
-        "gdp_norm": 4.567,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1256,14 +986,9 @@
         "name": "Libreville",
         "country": "Gabon",
         "iso3": "GAB",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.399,
+        "economic_weight": 5.4,
         "gdp_usd": 4279637942.25144,
-        "gdp_norm": 5.399,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1279,14 +1004,9 @@
         "name": "Banjul",
         "country": "Gambia, The",
         "iso3": "GMB",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 3.364,
+        "economic_weight": 3.36,
         "gdp_usd": 241083090.303623,
-        "gdp_norm": 3.364,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1302,14 +1022,9 @@
         "name": "Berlin",
         "country": "Germany",
         "iso3": "DEU",
-        "region": "Europe & Central Asia",
-        "economic_weight": 9.224,
+        "economic_weight": 9.22,
         "gdp_usd": 953772499462.019,
-        "gdp_norm": 9.224,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1325,14 +1040,9 @@
         "name": "Accra",
         "country": "Ghana",
         "iso3": "GHA",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.426,
+        "economic_weight": 5.43,
         "gdp_usd": 4445228215.76763,
-        "gdp_norm": 5.426,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1348,14 +1058,9 @@
         "name": "Athens",
         "country": "Greece",
         "iso3": "GRC",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.219,
+        "economic_weight": 7.22,
         "gdp_usd": 56039256594.7242,
-        "gdp_norm": 7.219,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1371,14 +1076,9 @@
         "name": "Nuuk",
         "country": "Greenland",
         "iso3": "GRL",
-        "region": "Europe & Central Asia",
-        "economic_weight": 3.845,
+        "economic_weight": 3.85,
         "gdp_usd": 476051740.773769,
-        "gdp_norm": 3.845,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1394,14 +1094,9 @@
         "name": "Saint George's",
         "country": "Grenada",
         "iso3": "GRD",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 2.815,
+        "economic_weight": 2.81,
         "gdp_usd": 110900457.037037,
-        "gdp_norm": 2.815,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1417,14 +1112,9 @@
         "name": "Guatemala City",
         "country": "Guatemala",
         "iso3": "GTM",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.831,
+        "economic_weight": 5.83,
         "gdp_usd": 7878700000,
-        "gdp_norm": 5.831,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1440,14 +1130,9 @@
         "name": "Conakry",
         "country": "Guinea",
         "iso3": "GIN",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.981,
+        "economic_weight": 5.98,
         "gdp_usd": 9746524915.08071,
-        "gdp_norm": 5.981,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1463,14 +1148,9 @@
         "name": "Bissau",
         "country": "Guinea-Bissau",
         "iso3": "GNB",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 3.489,
+        "economic_weight": 3.49,
         "gdp_usd": 287648258.258297,
-        "gdp_norm": 3.489,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1486,14 +1166,9 @@
         "name": "Georgetown",
         "country": "Guyana",
         "iso3": "GUY",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 4.013,
+        "economic_weight": 4.01,
         "gdp_usd": 603200000,
-        "gdp_norm": 4.013,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1509,14 +1184,9 @@
         "name": "Port-au-Prince",
         "country": "Haiti",
         "iso3": "HTI",
-        "region": "Latin America & Caribbean ",
         "economic_weight": 4.6,
         "gdp_usd": 1383800000,
-        "gdp_norm": 4.6,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1532,14 +1202,9 @@
         "name": "Tegucigalpa",
         "country": "Honduras",
         "iso3": "HND",
-        "region": "Latin America & Caribbean ",
         "economic_weight": 5.19,
         "gdp_usd": 3184400000,
-        "gdp_norm": 5.19,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1555,14 +1220,9 @@
         "name": "Hong Kong SAR, China",
         "country": "Hong Kong SAR, China",
         "iso3": "HKG",
-        "region": "East Asia & Pacific",
-        "economic_weight": 6.749,
+        "economic_weight": 6.75,
         "gdp_usd": 28861857810.6515,
-        "gdp_norm": 6.749,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1578,14 +1238,9 @@
         "name": "Budapest",
         "country": "Hungary",
         "iso3": "HUN",
-        "region": "Europe & Central Asia",
-        "economic_weight": 6.592,
+        "economic_weight": 6.59,
         "gdp_usd": 23116977148.0216,
-        "gdp_norm": 6.592,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1601,14 +1256,9 @@
         "name": "Reykjavik",
         "country": "Iceland",
         "iso3": "ISL",
-        "region": "Europe & Central Asia",
-        "economic_weight": 5.257,
+        "economic_weight": 5.26,
         "gdp_usd": 3499616683.34167,
-        "gdp_norm": 5.257,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1624,14 +1274,9 @@
         "name": "New Delhi",
         "country": "India",
         "iso3": "IND",
-        "region": "South Asia",
-        "economic_weight": 8.069,
+        "economic_weight": 8.07,
         "gdp_usd": 186328579302.068,
-        "gdp_norm": 8.069,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1647,14 +1292,9 @@
         "name": "Jakarta",
         "country": "Indonesia",
         "iso3": "IDN",
-        "region": "East Asia & Pacific",
-        "economic_weight": 7.401,
+        "economic_weight": 7.4,
         "gdp_usd": 72482337397.4439,
-        "gdp_norm": 7.401,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1670,14 +1310,9 @@
         "name": "Tehran",
         "country": "Iran, Islamic Rep.",
         "iso3": "IRN",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 7.587,
+        "economic_weight": 7.59,
         "gdp_usd": 94362275580.0229,
-        "gdp_norm": 7.587,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1693,14 +1328,9 @@
         "name": "Baghdad",
         "country": "Iraq",
         "iso3": "IRQ",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 7.173,
+        "economic_weight": 7.17,
         "gdp_usd": 52569000000,
-        "gdp_norm": 7.173,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1716,14 +1346,9 @@
         "name": "Dublin",
         "country": "Ireland",
         "iso3": "IRL",
-        "region": "Europe & Central Asia",
-        "economic_weight": 6.549,
+        "economic_weight": 6.55,
         "gdp_usd": 21747855640.0712,
-        "gdp_norm": 6.549,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1739,14 +1364,9 @@
         "name": "Israel",
         "country": "Israel",
         "iso3": "ISR",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 6.659,
-        "gdp_usd": 25395256477.5976,
-        "gdp_norm": 6.659,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 6.66,
+        "gdp_usd": 25379585067.0486,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1762,14 +1382,9 @@
         "name": "Rome",
         "country": "Italy",
         "iso3": "ITA",
-        "region": "Europe & Central Asia",
-        "economic_weight": 8.736,
+        "economic_weight": 8.74,
         "gdp_usd": 478356755595.749,
-        "gdp_norm": 8.736,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1785,14 +1400,9 @@
         "name": "Kingston",
         "country": "Jamaica",
         "iso3": "JAM",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.068,
+        "economic_weight": 5.07,
         "gdp_usd": 2679379371.51261,
-        "gdp_norm": 5.068,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1808,14 +1418,9 @@
         "name": "Tokyo",
         "country": "Japan",
         "iso3": "JPN",
-        "region": "East Asia & Pacific",
-        "economic_weight": 9.343,
-        "gdp_usd": 1129377244854.04,
-        "gdp_norm": 9.343,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 9.36,
+        "gdp_usd": 1153159955513.08,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1831,14 +1436,9 @@
         "name": "Amman",
         "country": "Jordan",
         "iso3": "JOR",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 5.335,
+        "economic_weight": 5.34,
         "gdp_usd": 3910044474.28044,
-        "gdp_norm": 5.335,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1854,14 +1454,9 @@
         "name": "Nairobi",
         "country": "Kenya",
         "iso3": "KEN",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.773,
+        "economic_weight": 5.77,
         "gdp_usd": 7265315820.20777,
-        "gdp_norm": 5.773,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1877,14 +1472,9 @@
         "name": "Tarawa",
         "country": "Kiribati",
         "iso3": "KIR",
-        "region": "East Asia & Pacific",
-        "economic_weight": 1.961,
+        "economic_weight": 1.96,
         "gdp_usd": 33157723.1094117,
-        "gdp_norm": 1.961,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1900,14 +1490,9 @@
         "name": "Seoul",
         "country": "Korea, Rep.",
         "iso3": "KOR",
-        "region": "East Asia & Pacific",
         "economic_weight": 7.34,
         "gdp_usd": 66547970350.6151,
-        "gdp_norm": 7.34,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1923,14 +1508,9 @@
         "name": "Kuwait City",
         "country": "Kuwait",
         "iso3": "KWT",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 6.744,
+        "economic_weight": 6.74,
         "gdp_usd": 28638868355.9196,
-        "gdp_norm": 6.744,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1946,14 +1526,9 @@
         "name": "Maseru",
         "country": "Lesotho",
         "iso3": "LSO",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 3.776,
+        "economic_weight": 3.78,
         "gdp_usd": 431542536.663782,
-        "gdp_norm": 3.776,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1969,14 +1544,9 @@
         "name": "Monrovia",
         "country": "Liberia",
         "iso3": "LBR",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.259,
+        "economic_weight": 4.26,
         "gdp_usd": 854711500,
-        "gdp_norm": 4.259,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -1992,14 +1562,9 @@
         "name": "Tripoli",
         "country": "Libya",
         "iso3": "LBY",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 6.997,
+        "economic_weight": 7.0,
         "gdp_usd": 40953924948.7419,
-        "gdp_norm": 6.997,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2015,14 +1580,9 @@
         "name": "Vaduz",
         "country": "Liechtenstein",
         "iso3": "LIE",
-        "region": "Europe & Central Asia",
-        "economic_weight": 3.928,
+        "economic_weight": 3.93,
         "gdp_usd": 534699362.896161,
-        "gdp_norm": 3.928,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2038,14 +1598,9 @@
         "name": "Luxembourg",
         "country": "Luxembourg",
         "iso3": "LUX",
-        "region": "Europe & Central Asia",
         "economic_weight": 5.64,
         "gdp_usd": 6019805490.41247,
-        "gdp_norm": 5.64,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2061,14 +1616,9 @@
         "name": "Antananarivo",
         "country": "Madagascar",
         "iso3": "MDG",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.537,
+        "economic_weight": 5.54,
         "gdp_usd": 5201818347.79882,
-        "gdp_norm": 5.537,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2084,14 +1634,9 @@
         "name": "Lilongwe",
         "country": "Malawi",
         "iso3": "MWI",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.787,
+        "economic_weight": 4.79,
         "gdp_usd": 1801156774.56852,
-        "gdp_norm": 4.787,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2107,14 +1652,9 @@
         "name": "Kuala Lumpur",
         "country": "Malaysia",
         "iso3": "MYS",
-        "region": "East Asia & Pacific",
-        "economic_weight": 6.633,
+        "economic_weight": 6.63,
         "gdp_usd": 24488224677.2105,
-        "gdp_norm": 6.633,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2130,14 +1670,9 @@
         "name": "Male",
         "country": "Maldives",
         "iso3": "MDV",
-        "region": "South Asia",
-        "economic_weight": 2.136,
+        "economic_weight": 2.14,
         "gdp_usd": 42463576.1589404,
-        "gdp_norm": 2.136,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2153,14 +1688,9 @@
         "name": "Bamako",
         "country": "Mali",
         "iso3": "MLI",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.074,
+        "economic_weight": 5.07,
         "gdp_usd": 2704362788.89611,
-        "gdp_norm": 5.074,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2176,14 +1706,9 @@
         "name": "Valletta",
         "country": "Malta",
         "iso3": "MLT",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 4.528,
+        "economic_weight": 4.53,
         "gdp_usd": 1250198601.09268,
-        "gdp_norm": 4.528,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2199,14 +1724,9 @@
         "name": "Majuro",
         "country": "Marshall Islands",
         "iso3": "MHL",
-        "region": "East Asia & Pacific",
-        "economic_weight": 1.808,
+        "economic_weight": 1.81,
         "gdp_usd": 26710653,
-        "gdp_norm": 1.808,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2222,14 +1742,9 @@
         "name": "Nouakchott",
         "country": "Mauritania",
         "iso3": "MRT",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.404,
+        "economic_weight": 4.4,
         "gdp_usd": 1047925105.54497,
-        "gdp_norm": 4.404,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2245,14 +1760,9 @@
         "name": "Port Louis",
         "country": "Mauritius",
         "iso3": "MUS",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.468,
+        "economic_weight": 4.47,
         "gdp_usd": 1147027924.10804,
-        "gdp_norm": 4.468,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2268,14 +1778,9 @@
         "name": "Mexico City",
         "country": "Mexico",
         "iso3": "MEX",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 8.138,
+        "economic_weight": 8.14,
         "gdp_usd": 205577055465.993,
-        "gdp_norm": 8.138,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2291,14 +1796,9 @@
         "name": "Palikir",
         "country": "Micronesia, Fed. Sts.",
         "iso3": "FSM",
-        "region": "East Asia & Pacific",
-        "economic_weight": 2.428,
+        "economic_weight": 2.43,
         "gdp_usd": 64186644,
-        "gdp_norm": 2.428,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2314,14 +1814,9 @@
         "name": "Monaco",
         "country": "Monaco",
         "iso3": "MCO",
-        "region": "Europe & Central Asia",
-        "economic_weight": 4.597,
+        "economic_weight": 4.6,
         "gdp_usd": 1378175524.11186,
-        "gdp_norm": 4.597,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2337,14 +1832,9 @@
         "name": "Ulaanbaatar",
         "country": "Mongolia",
         "iso3": "MNG",
-        "region": "East Asia & Pacific",
-        "economic_weight": 4.896,
+        "economic_weight": 4.9,
         "gdp_usd": 2101394100,
-        "gdp_norm": 4.896,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2360,14 +1850,9 @@
         "name": "Rabat",
         "country": "Morocco",
         "iso3": "MAR",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 6.548,
+        "economic_weight": 6.55,
         "gdp_usd": 21728516153.0907,
-        "gdp_norm": 6.548,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2383,14 +1868,9 @@
         "name": "Naypyidaw",
         "country": "Myanmar",
         "iso3": "MMR",
-        "region": "East Asia & Pacific",
-        "economic_weight": 4.397,
+        "economic_weight": 4.4,
         "gdp_usd": 1038225167.05882,
-        "gdp_norm": 4.397,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2406,14 +1886,9 @@
         "name": "Windhoek",
         "country": "Namibia",
         "iso3": "NAM",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.996,
+        "economic_weight": 5.0,
         "gdp_usd": 2421990338.12083,
-        "gdp_norm": 4.996,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2427,16 +1902,11 @@
       },
       "properties": {
         "name": "Yaren District",
-        "country": "Nauru",
+        "country": "Naoero",
         "iso3": "NRU",
-        "region": "East Asia & Pacific",
-        "economic_weight": 2.207,
+        "economic_weight": 2.21,
         "gdp_usd": 46947124.2339833,
-        "gdp_norm": 2.207,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2452,14 +1922,9 @@
         "name": "Kathmandu",
         "country": "Nepal",
         "iso3": "NPL",
-        "region": "South Asia",
-        "economic_weight": 4.841,
+        "economic_weight": 4.84,
         "gdp_usd": 1945916583.33333,
-        "gdp_norm": 4.841,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2475,14 +1940,9 @@
         "name": "Amsterdam",
         "country": "Netherlands",
         "iso3": "NLD",
-        "region": "Europe & Central Asia",
-        "economic_weight": 8.102,
+        "economic_weight": 8.1,
         "gdp_usd": 195439301706.939,
-        "gdp_norm": 8.102,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2498,14 +1958,9 @@
         "name": "Noum'ea",
         "country": "New Caledonia",
         "iso3": "NCL",
-        "region": "East Asia & Pacific",
-        "economic_weight": 4.489,
+        "economic_weight": 4.49,
         "gdp_usd": 1182463951.21814,
-        "gdp_norm": 4.489,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2521,14 +1976,9 @@
         "name": "Wellington",
         "country": "New Zealand",
         "iso3": "NZL",
-        "region": "East Asia & Pacific",
-        "economic_weight": 6.596,
+        "economic_weight": 6.6,
         "gdp_usd": 23244547384.6748,
-        "gdp_norm": 6.596,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2544,14 +1994,9 @@
         "name": "Managua",
         "country": "Nicaragua",
         "iso3": "NIC",
-        "region": "Latin America & Caribbean ",
         "economic_weight": 4.91,
         "gdp_usd": 2144300006.18028,
-        "gdp_norm": 4.91,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2567,14 +2012,9 @@
         "name": "Niamey",
         "country": "Niger",
         "iso3": "NER",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.021,
+        "economic_weight": 5.02,
         "gdp_usd": 2508524720.71895,
-        "gdp_norm": 5.021,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2590,14 +2030,9 @@
         "name": "Abuja",
         "country": "Nigeria",
         "iso3": "NGA",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 7.315,
+        "economic_weight": 7.31,
         "gdp_usd": 64201788122.6054,
-        "gdp_norm": 7.315,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2613,14 +2048,9 @@
         "name": "Oslo",
         "country": "Norway",
         "iso3": "NOR",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.317,
-        "gdp_usd": 64439382896.0156,
-        "gdp_norm": 7.317,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 7.31,
+        "gdp_usd": 64176789763.5245,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2636,14 +2066,9 @@
         "name": "Muscat",
         "country": "Oman",
         "iso3": "OMN",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 5.636,
+        "economic_weight": 5.64,
         "gdp_usd": 5981760277.93862,
-        "gdp_norm": 5.636,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2659,14 +2084,9 @@
         "name": "Islamabad",
         "country": "Pakistan",
         "iso3": "PAK",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 6.609,
+        "economic_weight": 6.61,
         "gdp_usd": 23654444444.4444,
-        "gdp_norm": 6.609,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2682,14 +2102,9 @@
         "name": "Koror",
         "country": "Palau",
         "iso3": "PLW",
-        "region": "East Asia & Pacific",
-        "economic_weight": 1.883,
+        "economic_weight": 1.88,
         "gdp_usd": 29728054,
-        "gdp_norm": 1.883,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2705,14 +2120,9 @@
         "name": "Panama City",
         "country": "Panama",
         "iso3": "PAN",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.452,
+        "economic_weight": 5.45,
         "gdp_usd": 4614086400,
-        "gdp_norm": 5.452,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2728,14 +2138,9 @@
         "name": "Port Moresby",
         "country": "Papua New Guinea",
         "iso3": "PNG",
-        "region": "East Asia & Pacific",
-        "economic_weight": 5.032,
+        "economic_weight": 5.03,
         "gdp_usd": 2545808455.52399,
-        "gdp_norm": 5.032,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2751,14 +2156,9 @@
         "name": "Asuncion",
         "country": "Paraguay",
         "iso3": "PRY",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.426,
+        "economic_weight": 5.43,
         "gdp_usd": 4448087301.5873,
-        "gdp_norm": 5.426,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2774,14 +2174,9 @@
         "name": "Lima",
         "country": "Peru",
         "iso3": "PER",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 6.421,
+        "economic_weight": 6.42,
         "gdp_usd": 18136838537.725,
-        "gdp_norm": 6.421,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2797,14 +2192,9 @@
         "name": "Manila",
         "country": "Philippines",
         "iso3": "PHL",
-        "region": "East Asia & Pacific",
-        "economic_weight": 6.922,
+        "economic_weight": 6.92,
         "gdp_usd": 36848080898.8112,
-        "gdp_norm": 6.922,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2820,14 +2210,9 @@
         "name": "Lisbon",
         "country": "Portugal",
         "iso3": "PRT",
-        "region": "Europe & Central Asia",
-        "economic_weight": 6.842,
+        "economic_weight": 6.84,
         "gdp_usd": 32896519823.7885,
-        "gdp_norm": 6.842,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2843,14 +2228,9 @@
         "name": "San Juan",
         "country": "Puerto Rico (US)",
         "iso3": "PRI",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 6.259,
+        "economic_weight": 6.26,
         "gdp_usd": 14436100000,
-        "gdp_norm": 6.259,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2866,14 +2246,9 @@
         "name": "Doha",
         "country": "Qatar",
         "iso3": "QAT",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 5.826,
-        "gdp_usd": 7829165261.81396,
-        "gdp_norm": 5.826,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 5.83,
+        "gdp_usd": 7837915956.03679,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2889,14 +2264,9 @@
         "name": "Kigali",
         "country": "Rwanda",
         "iso3": "RWA",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.531,
-        "gdp_usd": 1254765641.52116,
-        "gdp_norm": 4.531,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 4.53,
+        "gdp_usd": 1254765641.53743,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2912,14 +2282,9 @@
         "name": "Apia",
         "country": "Samoa",
         "iso3": "WSM",
-        "region": "East Asia & Pacific",
-        "economic_weight": 2.904,
+        "economic_weight": 2.9,
         "gdp_usd": 125747037.963668,
-        "gdp_norm": 2.904,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2935,14 +2300,9 @@
         "name": "Sao Tome",
         "country": "Sao Tome and Principe",
         "iso3": "STP",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 2.598,
+        "economic_weight": 2.6,
         "gdp_usd": 81662231.0329968,
-        "gdp_norm": 2.598,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2958,14 +2318,9 @@
         "name": "Riyadh",
         "country": "Saudi Arabia",
         "iso3": "SAU",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 7.981,
+        "economic_weight": 7.98,
         "gdp_usd": 164539660725.118,
-        "gdp_norm": 7.981,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -2981,14 +2336,9 @@
         "name": "Dakar",
         "country": "Senegal",
         "iso3": "SEN",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.436,
+        "economic_weight": 5.44,
         "gdp_usd": 4510108290.69571,
-        "gdp_norm": 5.436,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3004,14 +2354,9 @@
         "name": "Victoria",
         "country": "Seychelles",
         "iso3": "SYC",
-        "region": "Sub-Saharan Africa ",
         "economic_weight": 3.06,
         "gdp_usd": 156783829.504298,
-        "gdp_norm": 3.06,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3027,14 +2372,9 @@
         "name": "Freetown",
         "country": "Sierra Leone",
         "iso3": "SLE",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.438,
+        "economic_weight": 4.44,
         "gdp_usd": 1100685844.92284,
-        "gdp_norm": 4.438,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3050,14 +2390,9 @@
         "name": "Singapore",
         "country": "Singapore",
         "iso3": "SGP",
-        "region": "East Asia & Pacific",
-        "economic_weight": 6.122,
+        "economic_weight": 6.12,
         "gdp_usd": 11896256782.8566,
-        "gdp_norm": 6.122,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3073,14 +2408,9 @@
         "name": "Honiara",
         "country": "Solomon Islands",
         "iso3": "SLB",
-        "region": "East Asia & Pacific",
-        "economic_weight": 3.169,
+        "economic_weight": 3.17,
         "gdp_usd": 182852106.523408,
-        "gdp_norm": 3.169,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3096,14 +2426,9 @@
         "name": "Mogadishu",
         "country": "Somalia, Fed. Rep.",
         "iso3": "SOM",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.012,
+        "economic_weight": 4.01,
         "gdp_usd": 602515548.452104,
-        "gdp_norm": 4.012,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3119,14 +2444,9 @@
         "name": "Pretoria",
         "country": "South Africa",
         "iso3": "ZAF",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 7.549,
+        "economic_weight": 7.55,
         "gdp_usd": 89411864402.4272,
-        "gdp_norm": 7.549,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3142,14 +2462,9 @@
         "name": "Madrid",
         "country": "Spain",
         "iso3": "ESP",
-        "region": "Europe & Central Asia",
-        "economic_weight": 8.226,
+        "economic_weight": 8.23,
         "gdp_usd": 232600556973.776,
-        "gdp_norm": 8.226,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3165,14 +2480,9 @@
         "name": "Colombo",
         "country": "Sri Lanka",
         "iso3": "LKA",
-        "region": "South Asia",
-        "economic_weight": 5.356,
+        "economic_weight": 5.36,
         "gdp_usd": 4024621899.57653,
-        "gdp_norm": 5.356,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3188,14 +2498,9 @@
         "name": "Basseterre",
         "country": "St. Kitts and Nevis",
         "iso3": "KNA",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 2.474,
+        "economic_weight": 2.47,
         "gdp_usd": 68459259.2592593,
-        "gdp_norm": 2.474,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3211,14 +2516,9 @@
         "name": "Castries",
         "country": "St. Lucia",
         "iso3": "LCA",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 3.119,
+        "economic_weight": 3.12,
         "gdp_usd": 170370370.37037,
-        "gdp_norm": 3.119,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3234,14 +2534,9 @@
         "name": "Kingstown",
         "country": "St. Vincent and the Grenadines",
         "iso3": "VCT",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 2.604,
+        "economic_weight": 2.6,
         "gdp_usd": 82340339.6296296,
-        "gdp_norm": 2.604,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3257,14 +2552,9 @@
         "name": "Khartoum",
         "country": "Sudan",
         "iso3": "SDN",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.921,
+        "economic_weight": 5.92,
         "gdp_usd": 8951800000,
-        "gdp_norm": 5.921,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3280,14 +2570,9 @@
         "name": "Paramaribo",
         "country": "Suriname",
         "iso3": "SUR",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 4.208,
+        "economic_weight": 4.21,
         "gdp_usd": 795000000,
-        "gdp_norm": 4.208,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3303,14 +2588,9 @@
         "name": "Stockholm",
         "country": "Sweden",
         "iso3": "SWE",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.876,
+        "economic_weight": 7.88,
         "gdp_usd": 141886067003.972,
-        "gdp_norm": 7.876,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3326,14 +2606,9 @@
         "name": "Bern",
         "country": "Switzerland",
         "iso3": "CHE",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.772,
-        "gdp_usd": 122557843886.137,
-        "gdp_norm": 7.772,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 7.78,
+        "gdp_usd": 124404609416.96,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3349,14 +2624,9 @@
         "name": "Damascus",
         "country": "Syrian Arab Republic",
         "iso3": "SYR",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 6.188,
+        "economic_weight": 6.19,
         "gdp_usd": 13062420382.1656,
-        "gdp_norm": 6.188,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3372,14 +2642,9 @@
         "name": "Dodoma",
         "country": "Tanzania",
         "iso3": "TZA",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 6.093,
+        "economic_weight": 6.09,
         "gdp_usd": 11409228086.7463,
-        "gdp_norm": 6.093,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3395,14 +2660,9 @@
         "name": "Bangkok",
         "country": "Thailand",
         "iso3": "THA",
-        "region": "East Asia & Pacific",
         "economic_weight": 6.83,
         "gdp_usd": 32353514988.7287,
-        "gdp_norm": 6.83,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3418,14 +2678,9 @@
         "name": "Lome",
         "country": "Togo",
         "iso3": "TGO",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.705,
+        "economic_weight": 4.71,
         "gdp_usd": 1604836915.96662,
-        "gdp_norm": 4.705,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3441,14 +2696,9 @@
         "name": "Nuku'alofa",
         "country": "Tonga",
         "iso3": "TON",
-        "region": "East Asia & Pacific",
-        "economic_weight": 2.296,
+        "economic_weight": 2.3,
         "gdp_usd": 53260077.4311091,
-        "gdp_norm": 2.296,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3464,14 +2714,9 @@
         "name": "Port-of-Spain",
         "country": "Trinidad and Tobago",
         "iso3": "TTO",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 5.665,
+        "economic_weight": 5.67,
         "gdp_usd": 6235833333.33333,
-        "gdp_norm": 5.665,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3487,14 +2732,9 @@
         "name": "Tunis",
         "country": "Tunisia",
         "iso3": "TUN",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 5.904,
+        "economic_weight": 5.9,
         "gdp_usd": 8744134354.16152,
-        "gdp_norm": 5.904,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3510,14 +2750,9 @@
         "name": "Ankara",
         "country": "Turkiye",
         "iso3": "TUR",
-        "region": "Europe & Central Asia",
-        "economic_weight": 7.364,
+        "economic_weight": 7.36,
         "gdp_usd": 68823684210.5263,
-        "gdp_norm": 7.364,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3533,14 +2768,9 @@
         "name": "Funafuti",
         "country": "Tuvalu",
         "iso3": "TUV",
-        "region": "East Asia & Pacific",
         "economic_weight": 0.5,
         "gdp_usd": 4206128.13370474,
-        "gdp_norm": 0.5,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3556,14 +2786,9 @@
         "name": "Kampala",
         "country": "Uganda",
         "iso3": "UGA",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 4.525,
+        "economic_weight": 4.53,
         "gdp_usd": 1244610000,
-        "gdp_norm": 4.525,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3579,14 +2804,9 @@
         "name": "Abu Dhabi",
         "country": "United Arab Emirates",
         "iso3": "ARE",
-        "region": "Middle East, North Africa, Afghanistan & Pakistan",
-        "economic_weight": 7.041,
-        "gdp_usd": 43599160050.3322,
-        "gdp_norm": 7.041,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "economic_weight": 7.04,
+        "gdp_usd": 43599134193.0959,
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3602,14 +2822,9 @@
         "name": "London",
         "country": "United Kingdom",
         "iso3": "GBR",
-        "region": "Europe & Central Asia",
-        "economic_weight": 8.853,
+        "economic_weight": 8.85,
         "gdp_usd": 564947710899.373,
-        "gdp_norm": 8.853,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3625,14 +2840,9 @@
         "name": "Washington D.C.",
         "country": "United States",
         "iso3": "USA",
-        "region": "North America",
         "economic_weight": 10.0,
         "gdp_usd": 2857307000000,
-        "gdp_norm": 10.0,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3648,14 +2858,9 @@
         "name": "Montevideo",
         "country": "Uruguay",
         "iso3": "URY",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 6.011,
+        "economic_weight": 6.01,
         "gdp_usd": 10163020115.7344,
-        "gdp_norm": 6.011,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3671,14 +2876,9 @@
         "name": "Port-Vila",
         "country": "Vanuatu",
         "iso3": "VUT",
-        "region": "East Asia & Pacific",
-        "economic_weight": 2.878,
+        "economic_weight": 2.88,
         "gdp_usd": 121185497.569261,
-        "gdp_norm": 2.878,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3694,14 +2894,9 @@
         "name": "Caracas",
         "country": "Venezuela, RB",
         "iso3": "VEN",
-        "region": "Latin America & Caribbean ",
-        "economic_weight": 7.256,
+        "economic_weight": 7.26,
         "gdp_usd": 59116511627.907,
-        "gdp_norm": 7.256,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3717,14 +2912,9 @@
         "name": "Lusaka",
         "country": "Zambia",
         "iso3": "ZMB",
-        "region": "Sub-Saharan Africa ",
         "economic_weight": 5.33,
         "gdp_usd": 3884530853.76162,
-        "gdp_norm": 5.33,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     },
     {
@@ -3740,14 +2930,9 @@
         "name": "Harare",
         "country": "Zimbabwe",
         "iso3": "ZWE",
-        "region": "Sub-Saharan Africa ",
-        "economic_weight": 5.714,
+        "economic_weight": 5.71,
         "gdp_usd": 6682278300.2622,
-        "gdp_norm": 5.714,
-        "synthesis_version": "0.1.0",
-        "synthesis_formula": [
-          "gdp_log_normalized"
-        ]
+        "source": "World Bank NY.GDP.MKTP.CD 1980"
       }
     }
   ]

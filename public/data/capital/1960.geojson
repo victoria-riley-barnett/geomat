@@ -915,7 +915,7 @@
         "country": "Israel",
         "iso3": "ISR",
         "economic_weight": 5.41,
-        "gdp_usd": 3070585807.33625,
+        "gdp_usd": 3068690949.10336,
         "source": "World Bank NY.GDP.MKTP.CD 1960"
       }
     },
@@ -968,8 +968,8 @@
         "name": "Tokyo",
         "country": "Japan",
         "iso3": "JPN",
-        "economic_weight": 7.84,
-        "gdp_usd": 47419238274.4619,
+        "economic_weight": 7.86,
+        "gdp_usd": 48417804544.9319,
         "source": "World Bank NY.GDP.MKTP.CD 1960"
       }
     },
@@ -1311,7 +1311,7 @@
         "country": "Norway",
         "iso3": "NOR",
         "economic_weight": 5.88,
-        "gdp_usd": 5197398721.41367,
+        "gdp_usd": 5172811442.41911,
         "source": "World Bank NY.GDP.MKTP.CD 1960"
       }
     },
@@ -1491,7 +1491,7 @@
         "country": "Rwanda",
         "iso3": "RWA",
         "economic_weight": 2.53,
-        "gdp_usd": 119000024,
+        "gdp_usd": 119000024.001543,
         "source": "World Bank NY.GDP.MKTP.CD 1960"
       }
     },
@@ -1760,8 +1760,8 @@
         "name": "Bern",
         "country": "Switzerland",
         "iso3": "CHE",
-        "economic_weight": 6.5,
-        "gdp_usd": 10412232620.5258,
+        "economic_weight": 6.51,
+        "gdp_usd": 10569129805.9937,
         "source": "World Bank NY.GDP.MKTP.CD 1960"
       }
     },
