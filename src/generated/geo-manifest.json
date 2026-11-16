@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T23:44:41.598Z",
+  "generatedAt": "2026-11-16T23:50:01.350Z",
   "files": {
     "boundaries/1450": {
       "features": 291,
@@ -113,52 +113,10 @@
         "MultiPolygon"
       ]
     },
-    "capital/1450": {
-      "features": 10,
-      "bytes": 2936,
-      "sha256": "3f59ecb5e7f1bced",
-      "bbox": [
-        -3.7038,
-        40.4168,
-        28.9784,
-        53.5511
-      ],
-      "geometryTypes": [
-        "Point"
-      ]
-    },
-    "capital/1870": {
-      "features": 10,
-      "bytes": 2967,
-      "sha256": "6be20cd7cc8e181c",
-      "bbox": [
-        -0.1276,
-        41.9028,
-        37.6173,
-        59.9343
-      ],
-      "geometryTypes": [
-        "Point"
-      ]
-    },
-    "capital/1960": {
-      "features": 111,
-      "bytes": 44153,
-      "sha256": "c073ff9d1dcf8a5f",
-      "bbox": [
-        -99.1276,
-        -41.2865,
-        178.399,
-        64.1353
-      ],
-      "geometryTypes": [
-        "Point"
-      ]
-    },
     "capital/1980": {
       "features": 163,
-      "bytes": 64796,
-      "sha256": "9305716c36c06e0e",
+      "bytes": 53221,
+      "sha256": "0b42cfe2b2b417e2",
       "bbox": [
         -175.216,
         -41.2865,

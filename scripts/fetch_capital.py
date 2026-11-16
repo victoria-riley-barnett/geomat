@@ -16,8 +16,7 @@ national level, but underestimates unequal exchange depth. Supplement with:
   - Hickel et al. unequal exchange dataset for corrected drain estimates
 
 HISTORICAL COVERAGE:
-  - 1980: Direct World Bank data
-  - 1960: Direct World Bank data (reasonable proxy for cold-war period)
+  - 1980: direct World Bank observation, the only year the atlas models
   - Pre-1960: World Bank has no data. Use Maddison Project Database instead:
     https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2023
     (Manual CSV download, then adapt maddison_to_geojson() below)
@@ -27,7 +26,8 @@ OUTPUTS: public/data/capital/{year}.geojson
     name: capital city name
     country: country name
     iso2: ISO 2-letter code
-    economic_weight: float 0-10, log-normalized from GDP
+    gdp_index: float 0-10, a log scale of GDP used only for sizing radii.
+    It is not a measure of capital, accumulation, or extraction.
     gdp_usd: raw GDP in current USD
     source: data source string
 """
@@ -157,7 +157,7 @@ def gdp_to_geojson(gdp: dict[str, float], country_meta: dict, year: int) -> dict
                 "name": meta["capital"] or meta["name"],
                 "country": meta["name"],
                 "iso3": iso3,
-                "economic_weight": weight,
+                "gdp_index": weight,
                 "gdp_usd": gdp_val,
                 "source": f"World Bank NY.GDP.MKTP.CD {year}",
             },
@@ -202,9 +202,9 @@ def load_existing(year: int) -> dict | None:
 def diff_summary(old: dict | None, new: dict) -> str:
     if old is None:
         return f"new file, {len(new['features'])} features"
-    old_by_iso = {f["properties"]["iso3"]: f["properties"]["economic_weight"]
+    old_by_iso = {f["properties"]["iso3"]: f["properties"]["gdp_index"]
                   for f in old["features"]}
-    new_by_iso = {f["properties"]["iso3"]: f["properties"]["economic_weight"]
+    new_by_iso = {f["properties"]["iso3"]: f["properties"]["gdp_index"]
                   for f in new["features"]}
     added   = set(new_by_iso) - set(old_by_iso)
     removed = set(old_by_iso) - set(new_by_iso)
@@ -265,7 +265,7 @@ def main():
                     "name": meta["capital"] or meta["name"],
                     "country": meta["name"],
                     "iso3": iso3,
-                    "economic_weight": weight,
+                    "gdp_index": weight,
                     "gdp_usd": gdp_val,
                     "source": f"World Bank {GDP_INDICATOR} {year}",
                 },

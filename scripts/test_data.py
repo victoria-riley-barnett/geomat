@@ -55,13 +55,13 @@ def props(features: list[dict]) -> list[dict]:
 def weight(features: list[dict], iso3: str) -> float | None:
     for f in features:
         if f["properties"].get("iso3") == iso3:
-            return f["properties"]["economic_weight"]
+            return f["properties"]["gdp_index"]
     return None
 
 
 def rank(features: list[dict], iso3: str) -> int | None:
-    """Return 1-based rank by economic_weight descending."""
-    sorted_feats = sorted(features, key=lambda f: f["properties"]["economic_weight"], reverse=True)
+    """Return 1-based rank by gdp_index descending."""
+    sorted_feats = sorted(features, key=lambda f: f["properties"]["gdp_index"], reverse=True)
     for i, f in enumerate(sorted_feats):
         if f["properties"].get("iso3") == iso3:
             return i + 1
@@ -83,7 +83,7 @@ def test_quality(year: int):
 
     check(len(features) >= 50, f"{year}: coverage >= 50 countries", f"got {len(features)}")
 
-    weights = [p.get("economic_weight") for p in ps]
+    weights = [p.get("gdp_index") for p in ps]
     check(all(w is not None for w in weights), f"{year}: no null weights")
     check(all(0.0 <= w <= 10.0 for w in weights if w is not None),
           f"{year}: all weights in [0, 10]",
@@ -153,7 +153,7 @@ def test_expectations_1980():
         check(sau >= 5.0, f"{year}: Saudi Arabia weight >= 5.0 (petro-state boom)", f"got {sau}")
 
     # Core/periphery spread: ratio of top-10 mean to bottom-10 mean should be high
-    sorted_w = sorted([f["properties"]["economic_weight"] for f in features], reverse=True)
+    sorted_w = sorted([f["properties"]["gdp_index"] for f in features], reverse=True)
     top10_mean = sum(sorted_w[:10]) / 10
     bot10_mean = sum(sorted_w[-10:]) / max(sum(1 for w in sorted_w[-10:] if w > 0), 1)
     check(top10_mean >= 3 * bot10_mean,

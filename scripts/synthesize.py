@@ -7,8 +7,9 @@ This script is explicitly not neutral — it applies a world-systems framework.
 
 GEOMAT INDEX v0.1
 =================
-The economic_weight field represents capital accumulation density at a location,
-calibrated to reflect world-system position, not just output volume.
+The gdp_index field is a 0-10 log scale of GDP, used only to size points on the
+map. It is not capital, not accumulation, and not extraction: this atlas has no
+measurement of those. Naming it a weight was the mistake this file used to make.
 
 Current formula:
   weight = log_normalize(GDP)
@@ -161,7 +162,7 @@ def synthesize_year(year: int, countries: dict[str, dict]) -> dict:
                 "country": meta["name"],
                 "iso3": iso3,
                 "region": meta.get("region", ""),
-                "economic_weight": score,
+                "gdp_index": score,
                 # Source components — keep these for debugging and future correction
                 "gdp_usd": gdp_val,
                 "gdp_norm": gdp_norm,
@@ -183,14 +184,14 @@ def load_existing_weights(year: int) -> dict[str, float]:
     with open(path) as f:
         fc = json.load(f)
     return {
-        feat["properties"]["iso3"]: feat["properties"]["economic_weight"]
+        feat["properties"]["iso3"]: feat["properties"]["gdp_index"]
         for feat in fc["features"]
         if "iso3" in feat["properties"]
     }
 
 
 def diff_report(old: dict[str, float], new_features: list) -> str:
-    new = {f["properties"]["iso3"]: f["properties"]["economic_weight"]
+    new = {f["properties"]["iso3"]: f["properties"]["gdp_index"]
            for f in new_features if "iso3" in f["properties"]}
     added   = set(new) - set(old)
     removed = set(old) - set(new)

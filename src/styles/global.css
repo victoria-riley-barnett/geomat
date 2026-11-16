@@ -701,6 +701,15 @@ body {
   border-color: var(--c-ink-3);
 }
 
+.pill.is-unavailable {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pill.is-unavailable .pill-dot {
+  background: var(--c-ink-3);
+}
+
 .pill:has(input:checked) {
   color: var(--c-ink);
   border-color: var(--c-focus);

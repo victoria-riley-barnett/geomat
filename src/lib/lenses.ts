@@ -11,7 +11,7 @@ export const BASEMAPS: { key: BaseKey; label: string; hint: string }[] = [
 
 export const OVERLAYS: { key: OverlayKey; label: string; hint: string }[] = [
   { key: 'boundaries', label: 'Borders', hint: 'Historical state boundaries for the selected period' },
-  { key: 'capitals', label: 'Capitals', hint: 'Capital-concentration index, sized by economic weight' },
+  { key: 'capitals', label: 'GDP', hint: 'World Bank GDP, current US$, sized on a log scale. Only years we have a measurement for.' },
   { key: 'relief', label: 'Relief', hint: 'Hillshade from Mapzen terrarium elevation tiles' },
 ];
 

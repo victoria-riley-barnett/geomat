@@ -7,7 +7,7 @@ period, see who claimed what, and read what I think it means. Every period
 states whether its borders are a survey of that year or a neighbouring year
 standing in for it.
 
-![geomat at 1914 — borders surveyed, capital index proxied from 1870](docs/demo.png)
+![geomat at 1980 — borders and the one GDP observation](docs/demo.png)
 
 ## What this is, and what it isn't
 
@@ -17,10 +17,14 @@ geometry to the viewport, and a provenance layer that would rather admit a gap
 than draw a convincing line.
 
 **It isn't** a scholarly dataset. The borders come from published sources
-(CShapes, EurAtlas) and the capital index is a synthesis of World Bank GDP using
-a formula you can read and argue with. **Six of the eight periods show a proxy**
-— a neighbouring survey standing in for the year you selected — and the
-interface says so, in the panel and on the badge, instead of quietly drawing it.
+(CShapes, EurAtlas). **Six of the eight periods show a proxy** — a neighbouring
+survey standing in for the year you selected — and the interface says so, in the
+panel and on the badge, instead of quietly drawing it.
+
+The one economic layer is World Bank GDP for 1980, drawn as GDP: a dollar figure
+at market exchange rates. It is *not* capital, accumulation, or extraction —
+this atlas has no measurement of those, so it stops implying it has. The other
+seven periods carry no economic layer at all, and the control says why.
 
 **Nothing on the page is written by the atlas.** Each period names a few public
 articles; the page is composed from their summaries at build time, and every
@@ -88,10 +92,11 @@ from the committed snapshot, and a refresh shows up as a diff you can read.
 `GET /api/atom/<id>` serves one atom, `ETag`ed by revision, so a caller holding
 revision 1384663497 revalidates to a `304` instead of refetching unchanged text.
 
-The other half of the analysis is still code you can argue with:
-`scripts/synthesize.py` builds the capital index and states its bias in the
-docstring rather than pretending to neutrality; `scripts/test_data.py` keeps the
-mechanical checks and the expectations separate.
+`scripts/fetch_capital.py` is the only economic source: it asks the World Bank
+for one indicator (`NY.GDP.MKTP.CD`) for the years the atlas actually shows. It
+also emits a 0–10 log scale used to size the points, named `gdp_index` and
+documented as a display scale — the field used to be called `economic_weight`,
+which was the lie.
 
 ## Provenance
 
@@ -162,8 +167,9 @@ at build time. To attach a custom domain:
 
 - The atom selection is three articles per period; a starting point, not a
   bibliography.
-- The capital index covers four years (1450, 1870, 1960, 1980) and is shown as a
-  proxy for the rest.
+- GDP exists for one period (1980). The rest show borders only; none of their
+  economic layers are interpolated, and the control is disabled rather than
+  pretending otherwise.
 - Boundaries are global but the framing is Central European; the viewport does
   the restricting.
 - No ethnic or linguistic layers.
@@ -174,7 +180,7 @@ at build time. To attach a custom domain:
 - Basemaps: [OpenFreeMap](https://openfreemap.org) (Liberty, Positron, Dark) via
   MapLibre GL; OpenMapTiles data © OpenStreetMap contributors.
 - Relief: Mapzen terrarium elevation tiles on AWS Open Data.
-- Capital index: World Bank `NY.GDP.MKTP.CD`, synthesised by `scripts/synthesize.py`.
+- GDP: World Bank `NY.GDP.MKTP.CD`, current US$, via `scripts/fetch_capital.py`.
 - Period commentary: article extracts from [Wikipedia](https://www.wikipedia.org),
   CC BY-SA 4.0, quoted by revision. Each card links its source and the exact
   revision; the atlas writes none of that text.

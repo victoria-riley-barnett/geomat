@@ -200,7 +200,8 @@ function start(payload: Payload): void {
           source: SOURCE_CAPITALS,
           layout: { visibility: 'none' },
           paint: {
-            'circle-radius': ['interpolate', ['linear'], ['get', 'economic_weight'], 0, 2.5, 10, 11],
+            // ln(GDP) keeps a $40m country and a $3tr one on the same scale.
+            'circle-radius': ['interpolate', ['linear'], ['ln', ['get', 'gdp_usd']], 13, 2.5, 28, 20],
             'circle-color': '#2b7a78',
             'circle-opacity': 0.8,
             'circle-stroke-color': '#f6f2ea',
@@ -338,8 +339,8 @@ function start(payload: Payload): void {
       if (controller.signal.aborted) return;
 
       lastGeometry = { boundaries, capitals };
-      if (boundaries) setData(SOURCE_BOUNDARIES, boundaries.collection);
-      if (capitals) setData(SOURCE_CAPITALS, capitals.collection);
+      setData(SOURCE_BOUNDARIES, boundaries?.collection ?? emptyCollection());
+      setData(SOURCE_CAPITALS, capitals?.collection ?? emptyCollection());
       updateMeter(boundaries, capitals);
 
       const borders = descriptor.layers.boundaries;
@@ -410,8 +411,18 @@ function start(payload: Payload): void {
     for (const input of document.querySelectorAll<HTMLInputElement>('input[name="base"]')) {
       input.checked = input.value === state.base;
     }
+    const hasGdp = view?.capitals.kind !== 'absent';
     for (const input of document.querySelectorAll<HTMLInputElement>('input[data-overlay]')) {
-      input.checked = state.overlays.includes(input.dataset.overlay as OverlayKey);
+      const key = input.dataset.overlay as OverlayKey;
+      input.checked = state.overlays.includes(key);
+      if (key === 'capitals') {
+        input.disabled = !hasGdp;
+        input.closest('.pill')?.classList.toggle('is-unavailable', !hasGdp);
+        input.closest('.pill')?.setAttribute(
+          'title',
+          hasGdp ? 'World Bank GDP, current US$' : `No GDP observation for ${view?.year ?? 'this year'}`,
+        );
+      }
     }
   }
 
@@ -469,18 +480,26 @@ function start(payload: Payload): void {
     });
   }
 
+  function formatUsd(value: unknown): string {
+    const amount = Number(value);
+    if (!Number.isFinite(amount) || amount <= 0) return 'no measurement';
+    if (amount >= 1e12) return `$${(amount / 1e12).toFixed(2)}T`;
+    if (amount >= 1e9) return `$${(amount / 1e9).toFixed(1)}B`;
+    if (amount >= 1e6) return `$${Math.round(amount / 1e6)}M`;
+    return `$${Math.round(amount)}`;
+  }
+
   map.on('click', 'atlas-capitals', (event) => {
     const feature = event.features?.[0];
     if (!feature) return;
     const properties = (feature.properties ?? {}) as Record<string, unknown>;
-    const weight = Number(properties.economic_weight ?? 0);
     popup
       .setLngLat((feature.geometry as GeoJSON.Point).coordinates as [number, number])
       .setHTML(
         `<div class="popup">
-           <p class="popup-kicker">Capital concentration · ${weight}/10</p>
-           <h3 class="popup-title">${escapeHtml(properties.name)}</h3>
-           ${properties.description ? `<p class="popup-body">${escapeHtml(properties.description)}</p>` : ''}
+           <p class="popup-kicker">GDP ${formatUsd(properties.gdp_usd)}</p>
+           <h3 class="popup-title">${escapeHtml(properties.name ?? properties.country)}</h3>
+           ${properties.source ? `<p class="popup-body">${escapeHtml(properties.source)}</p>` : ''}
          </div>`,
       )
       .addTo(map);
