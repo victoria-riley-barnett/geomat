@@ -4,7 +4,7 @@ import Reader from '../../components/Reader.astro';
 import Timeline from '../../components/Timeline.astro';
 import LensControls from '../../components/LensControls.astro';
 import { periodViews, type PeriodView } from '../../lib/atlas-data';
-import { loadReaderItems, atlasPayload } from '../../lib/content';
+import { atlasPayload } from '../../lib/content';
 import { parseBase, parseOverlays } from '../../lib/lenses';
 
 export const prerender = true;
@@ -21,7 +21,6 @@ interface Props {
 }
 
 const { view } = Astro.props;
-const items = await loadReaderItems();
 const base = parseBase(null);
 const overlays = parseOverlays(null);
 const payload = atlasPayload({ activeSlug: view.slug, base, overlays });
@@ -29,10 +28,10 @@ const payload = atlasPayload({ activeSlug: view.slug, base, overlays });
 
 <Atlas
   title={`${view.label} (${view.year}) — geomat`}
-  description={`Borders for ${view.year}, ${view.label}: ${view.boundaries.kind}. ${view.boundaries.source}.`}
+  description={`Borders for ${view.year}, ${view.label}: ${view.boundaries.kind}. Composed from public articles, cited by revision.`}
   canonical={new URL(`/period/${view.year}`, Astro.site).href}
 >
-  <Reader items={items} activeSlug={view.slug} />
+  <Reader periods={periodViews} activeSlug={view.slug} />
 
   <Fragment slot="rail">
     <Timeline activeSlug={view.slug} />

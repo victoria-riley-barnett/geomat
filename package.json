@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "manifest": "node scripts/atlas-manifest.mjs",
+    "atoms": "node scripts/fetch-atoms.mjs",
     "dev": "pnpm manifest && astro dev",
     "build": "pnpm manifest && astro build",
     "preview": "pnpm build && wrangler dev",

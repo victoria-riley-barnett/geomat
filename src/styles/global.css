@@ -287,26 +287,56 @@ body {
   color: var(--c-ink);
 }
 
-.prose {
+.atoms {
   margin: 8px 0 0;
-  font-size: 14.5px;
-  line-height: 1.65;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.atom {
+  display: grid;
+  gap: 3px;
+  padding-left: 10px;
+  border-left: 2px solid var(--c-rule);
+}
+
+.atom-role {
+  margin: 0;
+  font: 11px/16px var(--font-mono);
+  color: var(--c-ink-3);
+}
+
+.atom-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--c-ink-2);
 }
 
-.prose p {
-  margin: 0 0 0.8em;
+.atom-cite {
+  margin: 0;
+  font: 11px/16px var(--font-mono);
+  color: var(--c-ink-3);
 }
 
-.prose a {
+.atom-cite a {
+  color: var(--c-ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--c-raised);
+  text-underline-offset: 2px;
+}
+
+.atom-cite a:hover {
   color: var(--c-focus);
 }
 
-.prose h2,
-.prose h3 {
-  font: 11px/16px var(--font-mono);
+.licence {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  line-height: 17px;
   color: var(--c-ink-3);
-  margin: 1.4em 0 0.5em;
 }
 
 .section-label {

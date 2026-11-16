@@ -22,8 +22,10 @@ a formula you can read and argue with. **Six of the eight periods show a proxy**
 — a neighbouring survey standing in for the year you selected — and the
 interface says so, in the panel and on the badge, instead of quietly drawing it.
 
-The prose is a reading, not a finding. The panel keeps the two apart: what I
-argue sits under *Interpretation*, what was measured sits under *Data*.
+**Nothing on the page is written by the atlas.** Each period names a few public
+articles; the page is composed from their summaries at build time, and every
+card links the Wikipedia revision it was quoted from. Selection is the editorial
+act — the sentences belong to their authors, under CC BY-SA 4.0.
 
 ## The one thing worth knowing
 
@@ -74,18 +76,22 @@ curl -s ".../api/geo/boundaries/1914.geojson?decimals=2&bbox=5,44,23,52" | wc -c
 #   → 86,162 bytes — 13 of 177 features
 ```
 
-## Where the interpretation lives
+## Composed, not authored
 
-Two places, both inspectable:
+`src/lib/atoms.ts` is the whole editorial act: a list of article titles per
+period, each with the clause saying why it is there. `scripts/fetch-atoms.mjs`
+resolves them against the Wikipedia REST API and writes
+`src/generated/atoms.json` with the extract, the revision id, that revision's
+timestamp, and the licence. A build that cannot reach the network still renders
+from the committed snapshot, and a refresh shows up as a diff you can read.
 
-- `src/content/periods/*.md` — one short note per period, rendered under
-  *Interpretation*.
-- `scripts/synthesize.py` — the formula behind the capital index, which states
-  its own bias in the docstring rather than pretending to neutrality, and keeps a
-  written list of the corrections it hasn't made yet.
+`GET /api/atom/<id>` serves one atom, `ETag`ed by revision, so a caller holding
+revision 1384663497 revalidates to a `304` instead of refetching unchanged text.
 
-`scripts/test_data.py` splits its checks the same way: mechanical data-quality
-assertions, and separately, the expectations my reading would predict.
+The other half of the analysis is still code you can argue with:
+`scripts/synthesize.py` builds the capital index and states its bias in the
+docstring rather than pretending to neutrality; `scripts/test_data.py` keeps the
+mechanical checks and the expectations separate.
 
 ## Provenance
 
@@ -116,7 +122,8 @@ src/
   scripts/atlas.ts          the map island (MapLibre GL)
   pages/                    /, /period/[year], /api/*
   components/               reader, timeline, lens controls, provenance badge
-  content/periods/*.md      one note per period
+  lib/atoms.ts              which public articles compose each period
+  generated/atoms.json      the fetched text, by revision (committed)
 scripts/atlas-manifest.mjs  measures public/data, writes src/generated/
 scripts/*.py                the Python data pipeline
 public/data/                GeoJSON by layer and year
@@ -127,8 +134,9 @@ docs/notes.md               early working notes, kept for provenance
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321 — Astro dev with /api/* running in workerd
-pnpm check    # astro check across .astro, .ts and content
+pnpm atoms    # refetch the composed text from Wikipedia (not needed to build)
+pnpm dev      # http://localhost:4321 — Astro dev, with /api/* running in workerd
+pnpm check    # astro check across .astro and .ts
 pnpm test     # vitest — the edge transform contract
 pnpm build    # prerender pages + worker bundle into dist/
 pnpm preview  # build, then wrangler dev against the real bundle
@@ -152,8 +160,8 @@ at build time. To attach a custom domain:
 
 ## Known limits
 
-- The narratives are one paragraph each; they set a tone, they don't make an
-  argument properly.
+- The atom selection is three articles per period; a starting point, not a
+  bibliography.
 - The capital index covers four years (1450, 1870, 1960, 1980) and is shown as a
   proxy for the rest.
 - Boundaries are global but the framing is Central European; the viewport does
@@ -167,3 +175,6 @@ at build time. To attach a custom domain:
   MapLibre GL; OpenMapTiles data © OpenStreetMap contributors.
 - Relief: Mapzen terrarium elevation tiles on AWS Open Data.
 - Capital index: World Bank `NY.GDP.MKTP.CD`, synthesised by `scripts/synthesize.py`.
+- Period commentary: article extracts from [Wikipedia](https://www.wikipedia.org),
+  CC BY-SA 4.0, quoted by revision. Each card links its source and the exact
+  revision; the atlas writes none of that text.
