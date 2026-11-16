@@ -1,29 +1,37 @@
 # geomat
 
-A historical-geography atlas of Central Europe. One map, eight periods between
-1450 and 1980, and a claim about each: that political geography and the shape of
-the world-economy are the same argument seen twice.
+Historical borders over time, on a map, with their sources attached.
 
-Every period tells you what its data *is* — surveyed for that year, standing in
-for a neighbouring one, or missing entirely.
+**geomat** is a small atlas of Central Europe between 1450 and 1980. Pick a
+period, see who claimed what, and read what I think it means. Every period
+states whether its borders are a survey of that year or a neighbouring year
+standing in for it.
 
-![geomat](docs/demo.jpg)
+![geomat at 1914 — borders surveyed, capital index proxied from 1870](docs/demo.png)
 
-> The screenshot above is from the earlier Vite prototype. Run `pnpm dev` for
-> the current build.
+## What this is, and what it isn't
 
-## Why it exists
+**It is** an exercise in reading historical geography through a world-systems
+lens, built as a real application: prerendered pages, an edge API that cuts
+geometry to the viewport, and a provenance layer that would rather admit a gap
+than draw a convincing line.
 
-Historical atlases usually ask you to trust them. This one doesn't: it fetches
-its geometry from an API at the edge that reports how many features it sent, how
-many bytes crossed the wire, and which survey they came from. Where a boundary
-is a proxy for a year we don't have, the map says so instead of drawing a
-convincing lie.
+**It isn't** a scholarly dataset. The borders come from published sources
+(CShapes, EurAtlas) and the capital index is a synthesis of World Bank GDP using
+a formula you can read and argue with. **Six of the eight periods show a proxy**
+— a neighbouring survey standing in for the year you selected — and the
+interface says so, in the panel and on the badge, instead of quietly drawing it.
 
-The current set has one real finding baked into it: `1980.geojson` in this
-repository is **byte-identical to `1960.geojson`**. Rather than delete one and
-pretend, the Cold War period is labelled a proxy and a build step keeps telling
-the truth about it.
+The prose is a reading, not a finding. The panel keeps the two apart: what I
+argue sits under *Interpretation*, what was measured sits under *Data*.
+
+## The one thing worth knowing
+
+`1980.geojson` in this repository is **byte-identical to `1960.geojson`** — the
+Cold War period was showing 1960 borders. Rather than delete one and move on,
+the build step hashes every data file and reports duplicates, so the Cold War
+period now carries a `proxy · same file as 1960` badge and the claim stays
+auditable.
 
 ## How it works
 
@@ -35,44 +43,56 @@ Astro 7 (prerendered pages)  ──►  Cloudflare Worker  ──►  ASSETS bin
 ```
 
 - **Pages are prerendered.** `/` and `/period/<year>` are static HTML, so the
-  narrative is crawlable and each period is a shareable URL.
-- **Geometry is not.** It comes from `/api/geo/...` at request time, where the
+  text is crawlable and each period is a shareable URL.
+- **Geometry is not.** It arrives from `/api/geo/...` at request time, where the
   Worker cuts it to the viewport and rounds coordinates before it goes on the
   wire. Panning the map refetches a smaller cut of the same file.
 - **The browser holds one period at a time.** Scrubbing the timeline aborts the
-  in-flight request and asks for the next period's geometry, so a fast scrub
-  never renders an out-of-order frame.
+  in-flight request, so a fast scrub never paints an out-of-order frame.
 
 ### The API
 
-| Endpoint | What it returns |
+| Endpoint | Returns |
 | --- | --- |
-| `GET /api/atlas` | Index of periods, each with provenance and its measured file facts. Edge-cached one day. |
-| `GET /api/period/:year` | One period: label, summary, provenance, and the geometry URLs to fetch. |
-| `GET /api/geo/<layer>/<year>.geojson` | Geometry, transformed. `?decimals=0..6` rounds coordinates, `?bbox=w,s,e,n` keeps only intersecting features. |
+| `GET /api/atlas` | Index of periods with provenance and measured file facts. Edge-cached one day. |
+| `GET /api/period/:year` | One period: label, summary, provenance, geometry URLs. |
+| `GET /api/geo/<layer>/<year>.geojson` | Geometry, transformed. `?decimals=0..6` rounds coordinates; `?bbox=w,s,e,n` keeps only intersecting features. |
 
 Transform parameters participate in a weak `ETag` derived from the source file's
-SHA-256, so a repeat request revalidates to a `304` and a different precision is
-cached as a different representation.
+SHA-256, so a repeat request revalidates to `304` and a different precision caches
+as a different representation.
 
 Measured on the real 1914 boundaries (177 features, 1.47 MB):
 
 ```bash
 # whole world, 3 decimal places (~110 m)
-curl -s "https://geomat.example/api/geo/boundaries/1914.geojson?decimals=3" | wc -c
+curl -s ".../api/geo/boundaries/1914.geojson?decimals=3" | wc -c
 #   → 621,976 bytes
 
-# Central Europe only, 2 decimal places (~1.1 km)
-curl -s "https://geomat.example/api/geo/boundaries/1914.geojson?decimals=2&bbox=5,44,23,52" | wc -c
-#   → 86,162 bytes, 13 of 177 features
+# Central Europe, 2 decimal places (~1.1 km)
+curl -s ".../api/geo/boundaries/1914.geojson?decimals=2&bbox=5,44,23,52" | wc -c
+#   → 86,162 bytes — 13 of 177 features
 ```
+
+## Where the interpretation lives
+
+Two places, both inspectable:
+
+- `src/content/periods/*.md` — one short note per period, rendered under
+  *Interpretation*.
+- `scripts/synthesize.py` — the formula behind the capital index, which states
+  its own bias in the docstring rather than pretending to neutrality, and keeps a
+  written list of the corrections it hasn't made yet.
+
+`scripts/test_data.py` splits its checks the same way: mechanical data-quality
+assertions, and separately, the expectations my reading would predict.
 
 ## Provenance
 
-`scripts/atlas-manifest.mjs` measures every data file at build time — feature
-count, byte size, SHA-256, bounding box — and fails the build if the historical
-model names a file that isn't there. It also detects identical files. The UI
-renders whatever it measures, so the badges cannot drift from the data.
+`scripts/atlas-manifest.mjs` runs before every build. It measures each data file
+(feature count, bytes, SHA-256, bounding box), fails the build if the model names
+a file that isn't there, and flags identical files. The UI renders what it
+measures, so badges cannot drift from the data.
 
 | Period | Borders | Standing in for |
 | --- | --- | --- |
@@ -91,22 +111,23 @@ renders whatever it measures, so the badges cannot drift from the data.
 src/
   lib/periods.ts            the historical model: years, provenance, claims
   lib/atlas-data.ts         joins the model to measured file facts
-  lib/api.ts                the edge transforms and their response headers
+  lib/api.ts                edge transforms and their response headers
   lib/lenses.ts             basemaps and overlays
   scripts/atlas.ts          the map island (MapLibre GL)
   pages/                    /, /period/[year], /api/*
   components/               reader, timeline, lens controls, provenance badge
-  content/periods/*.md      the prose, one file per period
+  content/periods/*.md      one note per period
 scripts/atlas-manifest.mjs  measures public/data, writes src/generated/
-scripts/*.py                the original Python data pipeline
+scripts/*.py                the Python data pipeline
 public/data/                GeoJSON by layer and year
+docs/notes.md               early working notes, kept for provenance
 ```
 
 ## Development
 
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321 — Astro dev, with /api/* running in workerd
+pnpm dev      # http://localhost:4321 — Astro dev with /api/* running in workerd
 pnpm check    # astro check across .astro, .ts and content
 pnpm test     # vitest — the edge transform contract
 pnpm build    # prerender pages + worker bundle into dist/
@@ -122,23 +143,22 @@ pnpm build
 pnpm exec wrangler deploy          # → geomat.<account>.workers.dev
 ```
 
-`wrangler.jsonc` deliberately sets no `main` or `assets`; `@astrojs/cloudflare`
-generates both at build time. Once the draft is right, attach the portfolio
-subdomain:
+`wrangler.jsonc` sets no `main` or `assets`; `@astrojs/cloudflare` generates both
+at build time. To attach a custom domain:
 
 ```jsonc
-"routes": [{ "pattern": "geomat.vb4r.com", "custom_domain": true }]
+"routes": [{ "pattern": "geomat.example.com", "custom_domain": true }]
 ```
 
-## Status
+## Known limits
 
-Working: timeline, three basemaps, boundary/capital/relief overlays, viewport-
-driven geometry, hover and click inspection, URL state, mobile layout, and the
-edge API with tests.
-
-Not yet done: the narratives are one paragraph each; capitals before 1870 are
-proxies; the `three`-based globe experiment was removed rather than left as dead
-code; there is no historical ethnic or linguistic overlay.
+- The narratives are one paragraph each; they set a tone, they don't make an
+  argument properly.
+- The capital index covers four years (1450, 1870, 1960, 1980) and is shown as a
+  proxy for the rest.
+- Boundaries are global but the framing is Central European; the viewport does
+  the restricting.
+- No ethnic or linguistic layers.
 
 ## Data
 
@@ -146,5 +166,4 @@ code; there is no historical ethnic or linguistic overlay.
 - Basemaps: [OpenFreeMap](https://openfreemap.org) (Liberty, Positron, Dark) via
   MapLibre GL; OpenMapTiles data © OpenStreetMap contributors.
 - Relief: Mapzen terrarium elevation tiles on AWS Open Data.
-- Capital index: World Bank `NY.GDP.MKTP.CD`, synthesised by `scripts/synthesize.py`
-  into the weights this atlas displays.
+- Capital index: World Bank `NY.GDP.MKTP.CD`, synthesised by `scripts/synthesize.py`.

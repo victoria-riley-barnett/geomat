@@ -29,7 +29,7 @@ const payload = atlasPayload({ activeSlug: view.slug, base, overlays });
 
 <Atlas
   title={`${view.label} (${view.year}) — geomat`}
-  description={`${view.summary} Borders for ${view.year}: ${view.boundaries.kind}. ${view.boundaries.source}.`}
+  description={`Borders for ${view.year}, ${view.label}: ${view.boundaries.kind}. ${view.boundaries.source}.`}
   canonical={new URL(`/period/${view.year}`, Astro.site).href}
 >
   <Reader items={items} activeSlug={view.slug} />

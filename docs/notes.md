@@ -1,4 +1,12 @@
-# Geomaterialism 
+# Early notes
+
+Working notes from when this was a scratch idea, kept for provenance. They are
+not a specification and the shipped thing does not implement most of it — see
+the README for what actually exists.
+
+---
+
+# Geomaterialism
 
 - Need a visualizer that can take in geo-objects
 - Asset catalogue https://stacspec.org/en

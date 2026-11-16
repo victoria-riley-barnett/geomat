@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-15T20:15:25.065Z",
+  "generatedAt": "2026-11-16T04:40:07.251Z",
   "files": {
     "boundaries/1450": {
       "features": 291,
@@ -164,62 +164,6 @@
         -41.2865,
         179.089567,
         64.1836
-      ],
-      "geometryTypes": [
-        "Point"
-      ]
-    },
-    "trade/railways": {
-      "features": 3,
-      "bytes": 1295,
-      "sha256": "e54cb539aa5220d8",
-      "bbox": [
-        13.77,
-        45.3,
-        23,
-        48.21
-      ],
-      "geometryTypes": [
-        "LineString"
-      ]
-    },
-    "trade/routes": {
-      "features": 3,
-      "bytes": 1311,
-      "sha256": "ecebcefc7efbb400",
-      "bbox": [
-        13.4,
-        45.4,
-        20.5,
-        48.2
-      ],
-      "geometryTypes": [
-        "LineString"
-      ]
-    },
-    "urban/cities": {
-      "features": 5,
-      "bytes": 2307,
-      "sha256": "0f6cee105341a715",
-      "bbox": [
-        18.23,
-        46.07,
-        21.63,
-        48.1
-      ],
-      "geometryTypes": [
-        "Point"
-      ]
-    },
-    "production/sites": {
-      "features": 6,
-      "bytes": 2204,
-      "sha256": "361a2fb8859550e5",
-      "bbox": [
-        17.63,
-        46.07,
-        20.78,
-        48.1
       ],
       "geometryTypes": [
         "Point"

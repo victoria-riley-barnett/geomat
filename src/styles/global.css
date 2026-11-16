@@ -271,8 +271,7 @@ body {
 .reader-head {
   display: grid;
   gap: 6px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
 }
 
 .reader-title {
@@ -300,12 +299,22 @@ body {
   line-height: 1.5;
 }
 
+.evidence-block {
+  display: block;
+}
+
+.section-label {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
 .prose {
   font-family: var(--font-serif);
   font-size: 1.0625rem;
   line-height: 1.62;
   color: #dcd9d3;
-  margin: 18px 0 0;
+  margin: 10px 0 0;
 }
 
 .prose p {
@@ -338,9 +347,7 @@ body {
 /* --- evidence ------------------------------------------------------------- */
 
 .evidence {
-  margin-top: 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  margin-top: 10px;
   display: grid;
   gap: 12px;
 }
@@ -706,6 +713,45 @@ body {
 
 .pill[data-tone='relief']:has(input:checked) .pill-dot {
   background: #b7a98c;
+}
+
+/* --- short desktop viewports (1366x768 and friends) ----------------------- */
+
+@media (min-width: 901px) and (max-height: 830px) {
+  .reader {
+    padding: 18px 20px 28px;
+  }
+
+  .reader-title {
+    font-size: 1.5rem;
+  }
+
+  .reader-summary {
+    margin-top: 8px;
+    font-size: 0.9375rem;
+  }
+
+  .section-label {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+
+  .prose {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .evidence {
+    gap: 9px;
+  }
+
+  .evidence-row dd {
+    font-size: 0.78125rem;
+  }
+
+  .api-chip {
+    margin-top: 14px;
+  }
 }
 
 /* --- mobile --------------------------------------------------------------- */

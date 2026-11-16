@@ -332,7 +332,7 @@ function start(payload: Payload): void {
       setStatus(
         borders.kind === 'absent'
           ? `<strong>${view.year}</strong> — no boundary survey exists for this period`
-          : `<strong>${boundaries?.features ?? borders.features ?? 0}</strong> borders in view · ${borders.kind}`,
+          : `<strong>${boundaries?.features ?? borders.features ?? 0}</strong> borders in view · ${borders.kind === 'dataset' ? 'surveyed' : borders.kind}`,
         'ready',
       );
     } catch (error) {

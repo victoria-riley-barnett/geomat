@@ -22,14 +22,16 @@ const { items, activeSlug } = Astro.props;
             <span>Borders</span>
             <Provenance kind={view.boundaries.kind} identicalTo={view.boundaries.identicalTo} />
           </p>
-          <p class="reader-summary">{view.summary}</p>
         </header>
 
+        <p class="eyebrow section-label">Interpretation</p>
+        <p class="reader-summary">{view.summary}</p>
         <div class="prose">
           <Body />
         </div>
 
-        <section class="evidence" aria-label={`Data behind ${view.year}`}>
+        <section class="evidence-block" aria-label={`Data behind ${view.year}`}>
+          <p class="eyebrow section-label">Data</p>
           <dl class="evidence">
             <div class="evidence-row">
               <dt>Borders</dt>
