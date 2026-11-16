@@ -8,7 +8,8 @@
 import maplibregl from 'maplibre-gl';
 import type { PeriodView } from '../lib/atlas-data';
 import type { Camera } from '../lib/periods';
-import { parseBase, parseOverlays } from '../lib/lenses';
+import type { AtlasState, Patch } from '../lib/state';
+import { isSameState, needsGeometry, periodOf, readState, withOverlay, writeState } from '../lib/state';
 
 type BaseKey = 'political' | 'atlas' | 'night';
 type OverlayKey = 'boundaries' | 'capitals' | 'relief';
@@ -67,22 +68,19 @@ function start(payload: Payload): void {
   const bySlug = new Map(payload.periods.map((period) => [period.slug, period]));
   const descriptors = new Map<number, Promise<PeriodDescriptor>>();
 
-  // A shared link must beat the server-rendered default, otherwise ?period=1914
-  // would flash 1980 first.
-  const params = new URL(window.location.href).searchParams;
-  const requested = payload.periods.find((period) => period.year === Number(params.get('period')));
-  const state: { slug: string; base: BaseKey; overlays: Set<OverlayKey> } = {
-    slug: requested?.slug ?? (bySlug.has(payload.activeSlug) ? payload.activeSlug : payload.periods[0]!.slug),
-    base: parseBase(params.get('base')),
-    overlays: new Set(parseOverlays(params.get('layers'))),
-  };
-  if (state.overlays.size === 0 && params.get('layers') === null) {
-    for (const overlay of payload.overlays) state.overlays.add(overlay);
-  }
+  // One value holds the atlas state. Every surface is a projection of it, so a
+  // control cannot disagree with the address bar or with the map.
+  let current: AtlasState = readState(
+    new URL(window.location.href),
+    payload.periods,
+    payload.activeSlug,
+    payload.overlays,
+  );
+  const initialBase = current.base;
 
   const map = new maplibregl.Map({
     container: mapNode,
-    style: BASE_STYLES[state.base],
+    style: BASE_STYLES[current.base],
     center: payload.camera.center,
     zoom: payload.camera.zoom,
     pitch: payload.camera.pitch,
@@ -96,11 +94,23 @@ function start(payload: Payload): void {
 
   // Dev-only handle, for poking at the map from the console while iterating.
   if (import.meta.env.DEV) {
-    Object.assign(window, { __geomat: { map, state, selectPeriod: (s: string) => selectPeriod(s) } });
+    Object.assign(window, {
+      __geomat: {
+        map,
+        get state() {
+          return current;
+        },
+        dispatch: (patch: Patch, announce?: boolean) => dispatch(patch, announce),
+      },
+    });
   }
 
   let ready = false;
   let pendingAbort: AbortController | null = null;
+  let lastGeometry: { boundaries: GeometryResult | null; capitals: GeometryResult | null } = {
+    boundaries: null,
+    capitals: null,
+  };
 
   function setStatus(message: string, kind: 'loading' | 'ready' | 'error' = 'loading'): void {
     status!.dataset.state = kind;
@@ -202,11 +212,11 @@ function start(payload: Payload): void {
       );
     }
 
-    applyOverlayVisibility();
+    applyOverlayVisibility(current);
   }
 
-  function applyOverlayVisibility(): void {
-    const on = (key: OverlayKey): 'visible' | 'none' => (state.overlays.has(key) ? 'visible' : 'none');
+  function applyOverlayVisibility(state: AtlasState): void {
+    const on = (key: OverlayKey): 'visible' | 'none' => (state.overlays.includes(key) ? 'visible' : 'none');
     if (!map.getLayer('atlas-relief')) return;
     map.setLayoutProperty('atlas-relief', 'visibility', on('relief'));
     map.setLayoutProperty('atlas-boundaries-fill', 'visibility', on('boundaries'));
@@ -303,7 +313,10 @@ function start(payload: Payload): void {
     meter.dataset.visible = 'true';
   }
 
-  async function loadPeriod(view: PeriodView, announce = true): Promise<void> {
+  async function projectData(state: AtlasState, announce = true): Promise<void> {
+    const view = periodOf(state, payload.periods);
+    if (!view) return;
+
     pendingAbort?.abort();
     const controller = new AbortController();
     pendingAbort = controller;
@@ -314,16 +327,17 @@ function start(payload: Payload): void {
       const descriptor = await descriptorFor(view.year);
       const bbox = viewportBbox();
       const [boundaries, capitals] = await Promise.all([
-        state.overlays.has('boundaries')
+        state.overlays.includes('boundaries')
           ? fetchGeometry(descriptor.layers.boundaries.url, bbox, controller.signal)
           : Promise.resolve(null),
-        state.overlays.has('capitals')
+        state.overlays.includes('capitals')
           ? fetchGeometry(descriptor.layers.capitals.url, bbox, controller.signal)
           : Promise.resolve(null),
       ]);
 
       if (controller.signal.aborted) return;
 
+      lastGeometry = { boundaries, capitals };
       if (boundaries) setData(SOURCE_BOUNDARIES, boundaries.collection);
       if (capitals) setData(SOURCE_CAPITALS, capitals.collection);
       updateMeter(boundaries, capitals);
@@ -335,59 +349,100 @@ function start(payload: Payload): void {
           : `<strong>${boundaries?.features ?? borders.features ?? 0}</strong> borders in view · ${borders.kind === 'dataset' ? 'surveyed' : borders.kind}`,
         'ready',
       );
+      prefetchNeighbours(view);
     } catch (error) {
       if (controller.signal.aborted) return;
       setStatus(
         `<strong>Could not load ${view.year}</strong><span>${(error as Error).message}</span>`,
         'error',
       );
+      lastGeometry = { boundaries: null, capitals: null };
       updateMeter(null, null);
     }
   }
 
   /* --- state plumbing ---------------------------------------------------- */
 
-  function syncUrl(): void {
-    const view = bySlug.get(state.slug);
-    if (!view) return;
-    const params = new URLSearchParams();
-    params.set('period', String(view.year));
-    if (state.base !== 'political') params.set('base', state.base);
-    params.set('layers', [...state.overlays].sort().join(',') || 'none');
-    const next = `${window.location.pathname}?${params.toString()}`;
-    window.history.replaceState(null, '', next);
+  /**
+   * The only way state changes. Everything the user sees is recomputed from
+   * the new value, so no surface keeps a copy that can drift.
+   */
+  function dispatch(patch: Patch, announce = true): void {
+    const previous = current;
+    const next: AtlasState = {
+      slug: patch.slug ?? previous.slug,
+      base: patch.base ?? previous.base,
+      overlays: patch.overlays ?? previous.overlays,
+    };
+    if (isSameState(previous, next)) return;
+    current = next;
 
-    if (shell) shell.dataset.reader = window.matchMedia('(max-width: 900px)').matches ? 'closed' : 'open';
+    projectChrome(next);
+    projectUrl(next);
+    projectOverlays(next);
+
+    if (next.base !== previous.base) {
+      projectStyle(next);
+      return;
+    }
+    if (ready && needsGeometry(previous, next)) void projectData(next, announce);
   }
 
-  function selectPeriod(slug: string, announce = true): void {
-    const view = bySlug.get(slug);
-    if (!view) return;
-    state.slug = slug;
-
+  /** The rail and the reader follow the state; the state never follows them. */
+  function projectChrome(state: AtlasState): void {
+    const view = periodOf(state, payload.periods);
     for (const article of document.querySelectorAll<HTMLElement>('.reader-article')) {
-      article.hidden = article.dataset.slug !== slug;
+      article.hidden = article.dataset.slug !== state.slug;
     }
     for (const tick of document.querySelectorAll<HTMLButtonElement>('.tick')) {
-      tick.setAttribute('aria-current', String(tick.dataset.slug === slug));
+      tick.setAttribute('aria-current', String(tick.dataset.slug === state.slug));
     }
     const range = document.getElementById('period-range') as HTMLInputElement | null;
-    if (range) {
-      const index = payload.periods.findIndex((period) => period.slug === slug);
+    if (range && view) {
+      const index = payload.periods.findIndex((period) => period.slug === state.slug);
       range.value = String(index);
       range.style.setProperty('--fill', `${(index / (payload.periods.length - 1)) * 100}%`);
       range.setAttribute('aria-valuetext', `${view.year}, ${view.label}`);
     }
     const readout = document.getElementById('period-readout');
-    if (readout) readout.textContent = `${view.year} — ${view.label}`;
+    if (readout && view) readout.textContent = `${view.year} — ${view.label}`;
 
-    syncControls();
-    syncUrl();
-    // The map cannot hold data until its style exists; 'load' calls back in.
-    if (ready) {
-      void loadPeriod(view, announce);
-      prefetchNeighbours(view);
+    for (const input of document.querySelectorAll<HTMLInputElement>('input[name="base"]')) {
+      input.checked = input.value === state.base;
     }
+    for (const input of document.querySelectorAll<HTMLInputElement>('input[data-overlay]')) {
+      input.checked = state.overlays.includes(input.dataset.overlay as OverlayKey);
+    }
+  }
+
+  function projectUrl(state: AtlasState): void {
+    window.history.replaceState(null, '', writeState(state, payload.periods));
+  }
+
+  function projectOverlays(state: AtlasState): void {
+    applyOverlayVisibility(state);
+    // The meter counts what crossed the wire for the layers actually shown.
+    updateMeter(
+      state.overlays.includes('boundaries') ? lastGeometry.boundaries : null,
+      state.overlays.includes('capitals') ? lastGeometry.capitals : null,
+    );
+  }
+
+  function projectStyle(state: AtlasState): void {
+    if (!ready) return;
+    const centre = map.getCenter();
+    const camera = {
+      center: [centre.lng, centre.lat] as [number, number],
+      zoom: map.getZoom(),
+      pitch: map.getPitch(),
+      bearing: map.getBearing(),
+    };
+    map.setStyle(BASE_STYLES[state.base], { diff: false });
+    map.once('style.load', () => {
+      map.jumpTo(camera);
+      ensureSourcesAndLayers();
+      void projectData(current, false);
+    });
   }
 
   function prefetchNeighbours(view: PeriodView): void {
@@ -395,44 +450,6 @@ function start(payload: Payload): void {
     for (const offset of [-1, 1]) {
       const neighbour = payload.periods[index + offset];
       if (neighbour) void descriptorFor(neighbour.year).catch(() => undefined);
-    }
-  }
-
-  /** URL state is the source of truth; the controls have to follow it. */
-  function syncControls(): void {
-    for (const input of document.querySelectorAll<HTMLInputElement>('input[name="base"]')) {
-      input.checked = input.value === state.base;
-    }
-    for (const input of document.querySelectorAll<HTMLInputElement>('input[data-overlay]')) {
-      input.checked = state.overlays.has(input.dataset.overlay as OverlayKey);
-    }
-  }
-
-  function setBase(base: BaseKey): void {
-    if (state.base === base) return;
-    state.base = base;
-    const center = map.getCenter();
-    const camera = { center: [center.lng, center.lat] as [number, number], zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
-    map.setStyle(BASE_STYLES[base], { diff: false });
-    map.once('style.load', () => {
-      map.jumpTo(camera);
-      ensureSourcesAndLayers();
-      const view = bySlug.get(state.slug);
-      if (view) void loadPeriod(view, false);
-    });
-    syncControls();
-    syncUrl();
-  }
-
-  function toggleOverlay(overlay: OverlayKey, enabled: boolean): void {
-    if (enabled) state.overlays.add(overlay);
-    else state.overlays.delete(overlay);
-    applyOverlayVisibility();
-    syncControls();
-    syncUrl();
-    if ((overlay === 'boundaries' || overlay === 'capitals') && enabled) {
-      const view = bySlug.get(state.slug);
-      if (view) void loadPeriod(view, false);
     }
   }
 
@@ -501,25 +518,26 @@ function start(payload: Payload): void {
   document.querySelectorAll<HTMLButtonElement>('.tick').forEach((tick) => {
     tick.addEventListener('click', () => {
       const slug = tick.dataset.slug;
-      if (slug) selectPeriod(slug);
+      if (slug) dispatch({ slug });
     });
   });
 
   const range = document.getElementById('period-range') as HTMLInputElement | null;
   range?.addEventListener('input', () => {
     const view = payload.periods[Number(range.value)];
-    if (view) selectPeriod(view.slug, false);
+    if (view) dispatch({ slug: view.slug }, false);
   });
 
   document.querySelectorAll<HTMLInputElement>('input[name="base"]').forEach((input) => {
     input.addEventListener('change', () => {
-      if (input.checked) setBase(input.value as BaseKey);
+      if (input.checked) dispatch({ base: input.value as BaseKey }, false);
     });
   });
 
   document.querySelectorAll<HTMLInputElement>('input[data-overlay]').forEach((input) => {
     input.addEventListener('change', () => {
-      toggleOverlay(input.dataset.overlay as OverlayKey, input.checked);
+      const key = input.dataset.overlay as OverlayKey;
+      dispatch({ overlays: withOverlay(current.overlays, key, input.checked) }, false);
     });
   });
 
@@ -539,7 +557,7 @@ function start(payload: Payload): void {
       const slug = link.dataset.selectPeriod;
       if (!slug || !bySlug.has(slug)) return;
       event.preventDefault();
-      selectPeriod(slug);
+      dispatch({ slug });
       if (shell) shell.dataset.reader = 'open';
     });
   });
@@ -549,7 +567,13 @@ function start(payload: Payload): void {
   map.on('load', () => {
     ready = true;
     ensureSourcesAndLayers();
-    selectPeriod(state.slug, false);
+    // A basemap picked while tiles were still arriving wins over the initial one.
+    if (current.base !== initialBase) {
+      projectStyle(current);
+      return;
+    }
+    projectChrome(current);
+    void projectData(current, false);
   });
 
   map.on('error', (event) => {
@@ -564,8 +588,7 @@ function start(payload: Payload): void {
     if (!ready) return;
     window.clearTimeout(moveTimer);
     moveTimer = window.setTimeout(() => {
-      const view = bySlug.get(state.slug);
-      if (view) void loadPeriod(view, false);
+      void projectData(current, false);
     }, 350);
   });
 
@@ -573,5 +596,9 @@ function start(payload: Payload): void {
   observer.observe(mapNode);
 
   // Seed the UI before the map finishes so the scrubber is live immediately.
-  selectPeriod(state.slug, false);
+  if (shell) {
+    shell.dataset.reader = window.matchMedia('(max-width: 900px)').matches ? 'closed' : 'open';
+  }
+  projectChrome(current);
+  projectUrl(current);
 }
