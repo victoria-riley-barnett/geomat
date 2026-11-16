@@ -169,7 +169,7 @@ function start(payload: Payload): void {
           type: 'fill',
           source: SOURCE_BOUNDARIES,
           layout: { visibility: 'none' },
-          paint: { 'fill-color': '#c2402f', 'fill-opacity': 0.1 },
+          paint: { 'fill-color': '#a8403a', 'fill-opacity': 0.1 },
         },
         firstSymbolLayerId(),
       );
@@ -183,7 +183,7 @@ function start(payload: Payload): void {
           source: SOURCE_BOUNDARIES,
           layout: { visibility: 'none', 'line-join': 'round' },
           paint: {
-            'line-color': '#b03a2b',
+            'line-color': '#a8403a',
             'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.8, 6, 1.6, 10, 3],
             'line-opacity': 0.92,
           },
@@ -201,7 +201,7 @@ function start(payload: Payload): void {
           layout: { visibility: 'none' },
           paint: {
             'circle-radius': ['interpolate', ['linear'], ['get', 'economic_weight'], 0, 2.5, 10, 11],
-            'circle-color': '#0e5c74',
+            'circle-color': '#2b7a78',
             'circle-opacity': 0.8,
             'circle-stroke-color': '#f6f2ea',
             'circle-stroke-width': 1,
