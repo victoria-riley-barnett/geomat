@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T04:40:07.251Z",
+  "generatedAt": "2026-11-16T21:58:39.097Z",
   "files": {
     "boundaries/1450": {
       "features": 291,
@@ -143,8 +143,8 @@
     },
     "capital/1960": {
       "features": 111,
-      "bytes": 44145,
-      "sha256": "8c831ff63e43610d",
+      "bytes": 44153,
+      "sha256": "c073ff9d1dcf8a5f",
       "bbox": [
         -99.1276,
         -41.2865,
@@ -157,8 +157,8 @@
     },
     "capital/1980": {
       "features": 163,
-      "bytes": 86396,
-      "sha256": "c37ca64443d0bb1d",
+      "bytes": 64796,
+      "sha256": "9305716c36c06e0e",
       "bbox": [
         -175.216,
         -41.2865,
