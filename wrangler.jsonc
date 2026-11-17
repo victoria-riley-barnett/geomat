@@ -5,11 +5,9 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
-  }
+  },
 
   // The adapter generates the Worker entrypoint and asset bindings at build
   // time; do not set "main" or "assets" here or they shadow it.
-  // Draft first: deploy publishes to geomat.<account>.workers.dev. When the
-  // shape of the thing is settled, attach the portfolio subdomain:
-  // "routes": [{ "pattern": "geomat.vb4r.com", "custom_domain": true }]
+  "routes": [{ "pattern": "geomat.vb4r.com", "custom_domain": true }]
 }

@@ -152,19 +152,19 @@ pnpm preview  # build, then wrangler dev against the real bundle
 
 ## Deployment
 
-Static assets plus one Worker, on Cloudflare's free tier.
+Static assets plus one Worker, on Cloudflare's free tier. Live at
+[geomat.vb4r.com](https://geomat.vb4r.com).
 
 ```bash
 pnpm build
-pnpm exec wrangler deploy          # → geomat.<account>.workers.dev
+pnpm exec wrangler deploy
 ```
 
 `wrangler.jsonc` sets no `main` or `assets`; `@astrojs/cloudflare` generates both
-at build time. To attach a custom domain:
-
-```jsonc
-"routes": [{ "pattern": "geomat.example.com", "custom_domain": true }]
-```
+at build time, including the `routes` entry for the custom domain. The Worker
+has no `workers_dev` route: the subdomain is the only ingress. `SESSION` is a KV
+namespace the adapter provisions for Astro sessions, which the atlas does not
+use yet.
 
 ## Known limits
 
