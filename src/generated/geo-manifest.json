@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T23:50:01.350Z",
+  "generatedAt": "2026-11-17T00:02:51.499Z",
   "files": {
     "boundaries/1450": {
       "features": 291,
@@ -113,15 +113,113 @@
         "MultiPolygon"
       ]
     },
-    "capital/1980": {
-      "features": 163,
-      "bytes": 53221,
-      "sha256": "0b42cfe2b2b417e2",
+    "gdp/1450": {
+      "features": 7,
+      "bytes": 2520,
+      "sha256": "f7cc646b619c92c0",
       "bbox": [
-        -175.216,
-        -41.2865,
-        179.089567,
-        64.1836
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "gdp/1550": {
+      "features": 9,
+      "bytes": 3175,
+      "sha256": "194543b624e1107b",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "gdp/1700": {
+      "features": 9,
+      "bytes": 3174,
+      "sha256": "ab677ec4e53e65b3",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "gdp/1800": {
+      "features": 10,
+      "bytes": 3502,
+      "sha256": "76b1eef22534197e",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "gdp/1870": {
+      "features": 11,
+      "bytes": 3833,
+      "sha256": "d541f143c52a2934",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "gdp/1914": {
+      "features": 11,
+      "bytes": 3833,
+      "sha256": "cc7951e13d0f1c62",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "gdp/1938": {
+      "features": 11,
+      "bytes": 3833,
+      "sha256": "6f38be535ef7fca3",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
+      ],
+      "geometryTypes": [
+        "Point"
+      ]
+    },
+    "gdp/1980": {
+      "features": 12,
+      "bytes": 4172,
+      "sha256": "525b0a5e5c7178e5",
+      "bbox": [
+        -3.7038,
+        40.4168,
+        21.0122,
+        59.3293
       ],
       "geometryTypes": [
         "Point"

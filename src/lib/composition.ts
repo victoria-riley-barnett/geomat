@@ -26,9 +26,3 @@ export function atomsForPeriod(slug: string): Atom[] {
 export function atomById(id: string): Atom | undefined {
   return atoms[id];
 }
-
-export const atomStats = {
-  count: Object.keys(atoms).length,
-  source: atomsJson.source,
-  license: atomsJson.license,
-};

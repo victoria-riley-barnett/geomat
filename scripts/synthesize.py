@@ -8,8 +8,7 @@ This script is explicitly not neutral — it applies a world-systems framework.
 GEOMAT INDEX v0.1
 =================
 The gdp_index field is a 0-10 log scale of GDP, used only to size points on the
-map. It is not capital, not accumulation, and not extraction: this atlas has no
-measurement of those. Naming it a weight was the mistake this file used to make.
+map. The atlas measures GDP; it has no measure of capital or extraction.
 
 Current formula:
   weight = log_normalize(GDP)

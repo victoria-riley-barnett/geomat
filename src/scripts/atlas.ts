@@ -12,7 +12,7 @@ import type { AtlasState, Patch } from '../lib/state';
 import { isSameState, needsGeometry, periodOf, readState, withOverlay, writeState } from '../lib/state';
 
 type BaseKey = 'political' | 'atlas' | 'night';
-type OverlayKey = 'boundaries' | 'capitals' | 'relief';
+type OverlayKey = 'boundaries' | 'gdp' | 'relief';
 
 interface Payload {
   activeSlug: string;
@@ -33,7 +33,7 @@ interface LayerDescriptor {
 interface PeriodDescriptor {
   slug: string;
   year: number;
-  layers: { boundaries: LayerDescriptor; capitals: LayerDescriptor };
+  layers: { boundaries: LayerDescriptor; gdp: LayerDescriptor };
 }
 
 const BASE_STYLES: Record<BaseKey, string> = {
@@ -43,7 +43,7 @@ const BASE_STYLES: Record<BaseKey, string> = {
 };
 
 const SOURCE_BOUNDARIES = 'atlas-boundaries';
-const SOURCE_CAPITALS = 'atlas-capitals';
+const SOURCE_CAPITALS = 'atlas-gdp';
 const SOURCE_DEM = 'atlas-dem';
 
 const PAYLOAD = readPayload();
@@ -107,9 +107,9 @@ function start(payload: Payload): void {
 
   let ready = false;
   let pendingAbort: AbortController | null = null;
-  let lastGeometry: { boundaries: GeometryResult | null; capitals: GeometryResult | null } = {
+  let lastGeometry: { boundaries: GeometryResult | null; gdp: GeometryResult | null } = {
     boundaries: null,
-    capitals: null,
+    gdp: null,
   };
 
   function setStatus(message: string, kind: 'loading' | 'ready' | 'error' = 'loading'): void {
@@ -192,16 +192,16 @@ function start(payload: Payload): void {
       );
     }
 
-    if (!map.getLayer('atlas-capitals')) {
+    if (!map.getLayer('atlas-gdp')) {
       map.addLayer(
         {
-          id: 'atlas-capitals',
+          id: 'atlas-gdp',
           type: 'circle',
           source: SOURCE_CAPITALS,
           layout: { visibility: 'none' },
           paint: {
-            // ln(GDP) keeps a $40m country and a $3tr one on the same scale.
-            'circle-radius': ['interpolate', ['linear'], ['ln', ['get', 'gdp_usd']], 13, 2.5, 28, 20],
+            // ln of GDP per capita: 700 to 20,000 dollars on one scale.
+            'circle-radius': ['interpolate', ['linear'], ['ln', ['get', 'gdp_per_capita']], 6.5, 3, 10, 18],
             'circle-color': '#2b7a78',
             'circle-opacity': 0.8,
             'circle-stroke-color': '#f6f2ea',
@@ -222,7 +222,7 @@ function start(payload: Payload): void {
     map.setLayoutProperty('atlas-relief', 'visibility', on('relief'));
     map.setLayoutProperty('atlas-boundaries-fill', 'visibility', on('boundaries'));
     map.setLayoutProperty('atlas-boundaries-line', 'visibility', on('boundaries'));
-    map.setLayoutProperty('atlas-capitals', 'visibility', on('capitals'));
+    map.setLayoutProperty('atlas-gdp', 'visibility', on('gdp'));
   }
 
   function emptyCollection(): GeoJSON.FeatureCollection {
@@ -238,7 +238,12 @@ function start(payload: Payload): void {
   function descriptorFor(year: number): Promise<PeriodDescriptor> {
     const cached = descriptors.get(year);
     if (cached) return cached;
-    const request = fetch(`/api/period/${year}`, { headers: { accept: 'application/json' } })
+    // Descriptors carry cache headers for the edge; in dev the browser's own
+    // copy outlives a data refresh and quietly serves the old provenance.
+    const request = fetch(`/api/period/${year}`, {
+      headers: { accept: 'application/json' },
+      cache: import.meta.env.DEV ? 'no-store' : 'default',
+    })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json() as Promise<PeriodDescriptor>;
@@ -299,16 +304,16 @@ function start(payload: Payload): void {
   }
 
   /** Makes the edge transform visible: what actually crossed the wire. */
-  function updateMeter(boundaries: GeometryResult | null, capitals: GeometryResult | null): void {
+  function updateMeter(boundaries: GeometryResult | null, gdp: GeometryResult | null): void {
     const meter = document.getElementById('map-meter');
     if (!meter) return;
-    if (!boundaries && !capitals) {
+    if (!boundaries && !gdp) {
       meter.dataset.visible = 'false';
       return;
     }
     const parts: string[] = [];
     if (boundaries) parts.push(`${boundaries.features}/${boundaries.sourceFeatures} borders`);
-    if (capitals) parts.push(`${capitals.features} capitals`);
+    if (gdp) parts.push(`${gdp.features} GDP`);
     if (boundaries?.bytes) parts.push(`${Math.max(1, Math.round(boundaries.bytes / 1024))} kB`);
     meter.textContent = parts.join(' · ');
     meter.dataset.visible = 'true';
@@ -327,21 +332,21 @@ function start(payload: Payload): void {
     try {
       const descriptor = await descriptorFor(view.year);
       const bbox = viewportBbox();
-      const [boundaries, capitals] = await Promise.all([
+      const [boundaries, gdp] = await Promise.all([
         state.overlays.includes('boundaries')
           ? fetchGeometry(descriptor.layers.boundaries.url, bbox, controller.signal)
           : Promise.resolve(null),
-        state.overlays.includes('capitals')
-          ? fetchGeometry(descriptor.layers.capitals.url, bbox, controller.signal)
+        state.overlays.includes('gdp')
+          ? fetchGeometry(descriptor.layers.gdp.url, bbox, controller.signal)
           : Promise.resolve(null),
       ]);
 
       if (controller.signal.aborted) return;
 
-      lastGeometry = { boundaries, capitals };
+      lastGeometry = { boundaries, gdp };
       setData(SOURCE_BOUNDARIES, boundaries?.collection ?? emptyCollection());
-      setData(SOURCE_CAPITALS, capitals?.collection ?? emptyCollection());
-      updateMeter(boundaries, capitals);
+      setData(SOURCE_CAPITALS, gdp?.collection ?? emptyCollection());
+      updateMeter(boundaries, gdp);
 
       const borders = descriptor.layers.boundaries;
       setStatus(
@@ -357,7 +362,7 @@ function start(payload: Payload): void {
         `<strong>Could not load ${view.year}</strong><span>${(error as Error).message}</span>`,
         'error',
       );
-      lastGeometry = { boundaries: null, capitals: null };
+      lastGeometry = { boundaries: null, gdp: null };
       updateMeter(null, null);
     }
   }
@@ -411,16 +416,16 @@ function start(payload: Payload): void {
     for (const input of document.querySelectorAll<HTMLInputElement>('input[name="base"]')) {
       input.checked = input.value === state.base;
     }
-    const hasGdp = view?.capitals.kind !== 'absent';
+    const hasGdp = view?.gdp.kind !== 'absent';
     for (const input of document.querySelectorAll<HTMLInputElement>('input[data-overlay]')) {
       const key = input.dataset.overlay as OverlayKey;
       input.checked = state.overlays.includes(key);
-      if (key === 'capitals') {
+      if (key === 'gdp') {
         input.disabled = !hasGdp;
         input.closest('.pill')?.classList.toggle('is-unavailable', !hasGdp);
         input.closest('.pill')?.setAttribute(
           'title',
-          hasGdp ? 'World Bank GDP, current US$' : `No GDP observation for ${view?.year ?? 'this year'}`,
+          hasGdp ? 'Maddison estimate, GDP per capita' : `No estimate for ${view?.year ?? 'this year'}`,
         );
       }
     }
@@ -435,7 +440,7 @@ function start(payload: Payload): void {
     // The meter counts what crossed the wire for the layers actually shown.
     updateMeter(
       state.overlays.includes('boundaries') ? lastGeometry.boundaries : null,
-      state.overlays.includes('capitals') ? lastGeometry.capitals : null,
+      state.overlays.includes('gdp') ? lastGeometry.gdp : null,
     );
   }
 
@@ -480,16 +485,12 @@ function start(payload: Payload): void {
     });
   }
 
-  function formatUsd(value: unknown): string {
+  function formatPerCapita(value: unknown): string {
     const amount = Number(value);
-    if (!Number.isFinite(amount) || amount <= 0) return 'no measurement';
-    if (amount >= 1e12) return `$${(amount / 1e12).toFixed(2)}T`;
-    if (amount >= 1e9) return `$${(amount / 1e9).toFixed(1)}B`;
-    if (amount >= 1e6) return `$${Math.round(amount / 1e6)}M`;
-    return `$${Math.round(amount)}`;
+    return Number.isFinite(amount) ? `$${Math.round(amount).toLocaleString('en-US')}` : 'no estimate';
   }
 
-  map.on('click', 'atlas-capitals', (event) => {
+  map.on('click', 'atlas-gdp', (event) => {
     const feature = event.features?.[0];
     if (!feature) return;
     const properties = (feature.properties ?? {}) as Record<string, unknown>;
@@ -497,7 +498,7 @@ function start(payload: Payload): void {
       .setLngLat((feature.geometry as GeoJSON.Point).coordinates as [number, number])
       .setHTML(
         `<div class="popup">
-           <p class="popup-kicker">GDP ${formatUsd(properties.gdp_usd)}</p>
+           <p class="popup-kicker">${formatPerCapita(properties.gdp_per_capita)} per head</p>
            <h3 class="popup-title">${escapeHtml(properties.name ?? properties.country)}</h3>
            ${properties.source ? `<p class="popup-body">${escapeHtml(properties.source)}</p>` : ''}
          </div>`,
@@ -506,6 +507,9 @@ function start(payload: Payload): void {
   });
 
   map.on('click', 'atlas-boundaries-fill', (event) => {
+    // A point is a much smaller target than the polygon under it: when the
+    // click lands on both, the point is what the reader was aiming at.
+    if (map.queryRenderedFeatures(event.point, { layers: ['atlas-gdp'] }).length > 0) return;
     const feature = event.features?.[0];
     if (!feature) return;
     const properties = (feature.properties ?? {}) as Record<string, unknown>;
@@ -523,7 +527,7 @@ function start(payload: Payload): void {
       .addTo(map);
   });
 
-  for (const layer of ['atlas-capitals', 'atlas-boundaries-fill']) {
+  for (const layer of ['atlas-gdp', 'atlas-boundaries-fill']) {
     map.on('mouseenter', layer, () => {
       map.getCanvas().style.cursor = 'pointer';
     });

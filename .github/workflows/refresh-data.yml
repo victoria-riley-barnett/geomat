@@ -17,21 +17,21 @@ jobs:
           python-version: '3.12'
 
       - name: Run fetch script
-        run: python3 scripts/fetch_capital.py
+        run: python3 scripts/fetch_gdp.py
 
       - name: Check for changes
         id: diff
         run: |
-          git diff --quiet public/data/capital/ || echo "changed=true" >> "$GITHUB_OUTPUT"
+          git diff --quiet public/data/gdp/ || echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit and push if data changed
         if: steps.diff.outputs.changed == 'true'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/capital/
+          git add public/data/gdp/
           git commit -m "data: weekly refresh $(date -u +%Y-%m-%d)
 
-          Sources: World Bank NY.GDP.MKTP.CD
+          Sources: Maddison Project Database 2023, via Our World in Data
           $(git diff --cached --stat | tail -1)"
           git push

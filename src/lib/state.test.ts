@@ -14,12 +14,12 @@ const period = (slug: string, year: number): PeriodView =>
 
 const periods = [period('late-feudal', 1450), period('imperial', 1914), period('cold-war', 1980)];
 
-const defaults = ['boundaries', 'capitals'] as const;
+const defaults = ['boundaries', 'gdp'] as const;
 
 describe('atlas state', () => {
   it('falls back to the server-rendered period when the URL is bare', () => {
     const state = readState(new URL('https://x.test/'), periods, 'cold-war', defaults);
-    expect(state).toEqual({ slug: 'cold-war', base: 'political', overlays: ['boundaries', 'capitals'] });
+    expect(state).toEqual({ slug: 'cold-war', base: 'political', overlays: ['boundaries', 'gdp'] });
   });
 
   it('lets a shared link beat the server-rendered default', () => {
@@ -63,7 +63,7 @@ describe('atlas state', () => {
     const base = { slug: 'imperial', base: 'political', overlays: ['boundaries'] } as const;
 
     expect(needsGeometry(base, { ...base, slug: 'interwar' })).toBe(true);
-    expect(needsGeometry(base, { ...base, overlays: ['boundaries', 'capitals'] })).toBe(true);
+    expect(needsGeometry(base, { ...base, overlays: ['boundaries', 'gdp'] })).toBe(true);
     expect(needsGeometry(base, { ...base, overlays: ['boundaries', 'relief'] })).toBe(false);
     expect(needsGeometry(base, { ...base, overlays: [] })).toBe(false);
     expect(needsGeometry(base, { ...base, base: 'night' })).toBe(false);
@@ -76,10 +76,10 @@ describe('atlas state', () => {
   });
 
   it('toggles an overlay without disturbing the order of the others', () => {
-    const start = ['boundaries', 'capitals'] as const;
-    expect(withOverlay(start, 'relief', true)).toEqual(['boundaries', 'capitals', 'relief']);
-    expect(withOverlay(start, 'boundaries', false)).toEqual(['capitals']);
-    expect(withOverlay(start, 'boundaries', true)).toEqual(['capitals', 'boundaries']);
+    const start = ['boundaries', 'gdp'] as const;
+    expect(withOverlay(start, 'relief', true)).toEqual(['boundaries', 'gdp', 'relief']);
+    expect(withOverlay(start, 'boundaries', false)).toEqual(['gdp']);
+    expect(withOverlay(start, 'boundaries', true)).toEqual(['gdp', 'boundaries']);
   });
 
   it('resolves the period a state points at', () => {

@@ -9,10 +9,18 @@ interface Props {
 
 const { kind, identicalTo = [] } = Astro.props;
 const label =
-  kind === 'dataset' ? 'surveyed' : kind === 'proxy' ? 'proxy' : 'missing';
+  kind === 'dataset'
+    ? 'surveyed'
+    : kind === 'estimate'
+      ? 'estimate'
+      : kind === 'proxy'
+        ? 'proxy'
+        : 'missing';
 const title =
   kind === 'dataset'
     ? 'A survey for this exact year backs this layer.'
+    : kind === 'estimate'
+      ? 'A published series stands behind this layer; it is not an observation of this year.'
     : kind === 'proxy'
       ? 'A neighbouring year stands in for this period.'
       : 'No data covers this period.';

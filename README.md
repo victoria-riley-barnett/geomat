@@ -3,11 +3,11 @@
 Historical borders over time, on a map, with their sources attached.
 
 **geomat** is a small atlas of Central Europe between 1450 and 1980. Pick a
-period, see who claimed what, and read what I think it means. Every period
+period, see who claimed what, and read the public sources it cites. Every period
 states whether its borders are a survey of that year or a neighbouring year
 standing in for it.
 
-![geomat at 1980 — borders and the one GDP observation](docs/demo.png)
+![geomat at 1914 — surveyed borders and GDP per capita points](docs/demo.png)
 
 ## What this is, and what it isn't
 
@@ -17,19 +17,21 @@ geometry to the viewport, and a provenance layer that would rather admit a gap
 than draw a convincing line.
 
 **It isn't** a scholarly dataset. The borders come from published sources
-(CShapes, EurAtlas). **Six of the eight periods show a proxy** — a neighbouring
+(CShapes, EurAtlas). **Five of the eight periods show a proxy** — a neighbouring
 survey standing in for the year you selected — and the interface says so, in the
 panel and on the badge, instead of quietly drawing it.
 
-The one economic layer is World Bank GDP for 1980, drawn as GDP: a dollar figure
-at market exchange rates. It is *not* capital, accumulation, or extraction —
-this atlas has no measurement of those, so it stops implying it has. The other
-seven periods carry no economic layer at all, and the control says why.
+The economic layer is a long-run series: GDP per capita for a dozen European
+countries, from the Maddison Project by way of Our World in Data. Every period
+has one, so the periods can be compared with each other — which is the point.
+These are **estimates, not observations**: the badge says so, and each point
+carries the year its value actually belongs to, which is often not the period's
+year. The atlas has no measure of capital or of unequal exchange; that is the
+next layer, not a thing it currently does.
 
-**Nothing on the page is written by the atlas.** Each period names a few public
-articles; the page is composed from their summaries at build time, and every
-card links the Wikipedia revision it was quoted from. Selection is the editorial
-act — the sentences belong to their authors, under CC BY-SA 4.0.
+Each period names a few public articles and the page composes their summaries
+at build time. Every card links the revision it was quoted from. Selection is
+the editorial act; the sentences are CC BY-SA 4.0.
 
 ## The one thing worth knowing
 
@@ -92,11 +94,12 @@ from the committed snapshot, and a refresh shows up as a diff you can read.
 `GET /api/atom/<id>` serves one atom, `ETag`ed by revision, so a caller holding
 revision 1384663497 revalidates to a `304` instead of refetching unchanged text.
 
-`scripts/fetch_capital.py` is the only economic source: it asks the World Bank
-for one indicator (`NY.GDP.MKTP.CD`) for the years the atlas actually shows. It
-also emits a 0–10 log scale used to size the points, named `gdp_index` and
-documented as a display scale — the field used to be called `economic_weight`,
-which was the lie.
+`scripts/fetch_gdp.py` is the only economic source. It reads the Maddison series
+once, takes the nearest observation within thirty years of each period, and
+writes `public/data/gdp/<period>.geojson` — one point per country, at its capital,
+carrying `gdp_per_capita`, `source_year` and the citation. Nothing is
+interpolated beyond that rule, and a country with no observation close enough is
+simply absent.
 
 ## Provenance
 
@@ -167,9 +170,12 @@ at build time. To attach a custom domain:
 
 - The atom selection is three articles per period; a starting point, not a
   bibliography.
-- GDP exists for one period (1980). The rest show borders only; none of their
-  economic layers are interpolated, and the control is disabled rather than
-  pretending otherwise.
+- GDP is an estimate series, not a measurement: seven countries in 1450, twelve
+  in 1980, with Germany and Belgium appearing from 1550, Austria from 1800,
+  Hungary from 1870 and Czechoslovakia only in 1980. The nearest-observation
+  rule can be two decades off.
+- Unequal exchange is not modelled. The drain and net-transfer analysis would
+  need trade and price data the atlas does not carry.
 - Boundaries are global but the framing is Central European; the viewport does
   the restricting.
 - No ethnic or linguistic layers.
@@ -180,7 +186,7 @@ at build time. To attach a custom domain:
 - Basemaps: [OpenFreeMap](https://openfreemap.org) (Liberty, Positron, Dark) via
   MapLibre GL; OpenMapTiles data © OpenStreetMap contributors.
 - Relief: Mapzen terrarium elevation tiles on AWS Open Data.
-- GDP: World Bank `NY.GDP.MKTP.CD`, current US$, via `scripts/fetch_capital.py`.
+- GDP: Maddison Project Database 2023 (GDP per capita, 1990 international
+  dollars), via [Our World in Data](https://ourworldindata.org), CC BY 4.0.
 - Period commentary: article extracts from [Wikipedia](https://www.wikipedia.org),
-  CC BY-SA 4.0, quoted by revision. Each card links its source and the exact
-  revision; the atlas writes none of that text.
+  CC BY-SA 4.0, each card linked to its revision.

@@ -1,7 +1,7 @@
 /** Which basemap and which data layers can be switched independently. */
 
 export type BaseKey = 'political' | 'atlas' | 'night';
-export type OverlayKey = 'boundaries' | 'capitals' | 'relief';
+export type OverlayKey = 'boundaries' | 'gdp' | 'relief';
 
 export const BASEMAPS: { key: BaseKey; label: string; hint: string }[] = [
   { key: 'political', label: 'Political', hint: 'OpenFreeMap Liberty — labelled states and roads' },
@@ -11,12 +11,12 @@ export const BASEMAPS: { key: BaseKey; label: string; hint: string }[] = [
 
 export const OVERLAYS: { key: OverlayKey; label: string; hint: string }[] = [
   { key: 'boundaries', label: 'Borders', hint: 'Historical state boundaries for the selected period' },
-  { key: 'capitals', label: 'GDP', hint: 'World Bank GDP, current US$, sized on a log scale. Only years we have a measurement for.' },
+  { key: 'gdp', label: 'GDP', hint: 'Maddison Project GDP per capita, sized on a log scale.' },
   { key: 'relief', label: 'Relief', hint: 'Hillshade from Mapzen terrarium elevation tiles' },
 ];
 
 export const DEFAULT_BASE: BaseKey = 'political';
-export const DEFAULT_OVERLAYS: OverlayKey[] = ['boundaries', 'capitals'];
+export const DEFAULT_OVERLAYS: OverlayKey[] = ['boundaries', 'gdp'];
 
 export function parseBase(value: string | null): BaseKey {
   return BASEMAPS.some((basemap) => basemap.key === value) ? (value as BaseKey) : DEFAULT_BASE;

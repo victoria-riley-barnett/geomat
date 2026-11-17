@@ -7,7 +7,7 @@
  * `scripts/atlas-manifest.mjs`, so that a claim and its evidence cannot drift.
  */
 
-export type ProvenanceKind = 'dataset' | 'proxy' | 'absent';
+export type ProvenanceKind = 'dataset' | 'estimate' | 'proxy' | 'absent';
 
 export interface LayerSource {
   /** File stem under `public/data/<layer>/`, or null when nothing covers this period. */
@@ -26,7 +26,7 @@ export interface Period {
   /** One line, for the scrubber and meta description. */
   summary: string;
   boundaries: LayerSource;
-  capitals: LayerSource;
+  gdp: LayerSource;
 }
 
 export interface Camera {
@@ -46,7 +46,6 @@ export const DEFAULT_CAMERA: Camera = {
 
 const CSHAPES = 'CShapes 2.0 (Weidmann, Rod & Weidmann) — historical state boundaries';
 const EURATLAS = 'EurAtlas / GEODATA world-1500, normalised to the CShapes schema';
-const WORLD_BANK = 'World Bank NY.GDP.MKTP.CD — GDP at current market exchange rates';
 
 export const periods: Period[] = [
   {
@@ -60,7 +59,12 @@ export const periods: Period[] = [
       source: EURATLAS,
       note: 'The earliest political map in the set. Coastlines are reliable; interior borders are editorial.',
     },
-    capitals: { file: null, kind: 'absent', source: 'No GDP observation for this year.', note: 'The atlas shows output only where it has a measurement; it does not interpolate one.' },
+    gdp: {
+      file: '1450',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
   {
     slug: 'early-modern',
@@ -73,7 +77,12 @@ export const periods: Period[] = [
       source: EURATLAS,
       note: 'No 1550 survey exists in this set. Shown: 1450, a century before the period.',
     },
-    capitals: { file: null, kind: 'absent', source: 'No GDP observation for this year.', note: 'The atlas shows output only where it has a measurement; it does not interpolate one.' },
+    gdp: {
+      file: '1550',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
   {
     slug: 'mercantile',
@@ -86,7 +95,12 @@ export const periods: Period[] = [
       source: CSHAPES,
       note: 'No 1700 survey exists in this set. Shown: 1650, fifty years before the period.',
     },
-    capitals: { file: null, kind: 'absent', source: 'No GDP observation for this year.', note: 'The atlas shows output only where it has a measurement; it does not interpolate one.' },
+    gdp: {
+      file: '1700',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
   {
     slug: 'early-industrial',
@@ -99,7 +113,12 @@ export const periods: Period[] = [
       source: CSHAPES,
       note: 'No 1800 survey exists in this set. Shown: 1815, the post-Napoleonic settlement.',
     },
-    capitals: { file: null, kind: 'absent', source: 'No GDP observation for this year.', note: 'The atlas shows output only where it has a measurement; it does not interpolate one.' },
+    gdp: {
+      file: '1800',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
   {
     slug: 'high-industrial',
@@ -112,7 +131,12 @@ export const periods: Period[] = [
       source: CSHAPES,
       note: 'No 1870 survey exists in this set. Shown: 1880, a decade after the Ausgleich.',
     },
-    capitals: { file: null, kind: 'absent', source: 'No GDP observation for this year.', note: 'The atlas shows output only where it has a measurement; it does not interpolate one.' },
+    gdp: {
+      file: '1870',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
   {
     slug: 'imperial',
@@ -120,7 +144,12 @@ export const periods: Period[] = [
     label: 'High Imperialism',
     summary: 'Peak imperial integration, and the fragility that comes with it.',
     boundaries: { file: '1914', kind: 'dataset', source: CSHAPES },
-    capitals: { file: null, kind: 'absent', source: 'No GDP observation for this year.', note: 'The atlas shows output only where it has a measurement; it does not interpolate one.' },
+    gdp: {
+      file: '1914',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
   {
     slug: 'interwar',
@@ -128,7 +157,12 @@ export const periods: Period[] = [
     label: 'Interwar Period',
     summary: 'New borders cut trade routes that had been built to ignore them.',
     boundaries: { file: '1938', kind: 'dataset', source: CSHAPES },
-    capitals: { file: null, kind: 'absent', source: 'No GDP observation for this year.', note: 'The atlas shows output only where it has a measurement; it does not interpolate one.' },
+    gdp: {
+      file: '1938',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
   {
     slug: 'cold-war',
@@ -141,7 +175,12 @@ export const periods: Period[] = [
       source: CSHAPES,
       note: 'The 1980 file in this repository is byte-identical to 1960. Shown: 1960 borders.',
     },
-    capitals: { file: '1980', kind: 'dataset', source: `${WORLD_BANK}, 1980` },
+    gdp: {
+      file: '1980',
+      kind: 'estimate',
+      source: 'Maddison Project Database 2023 — GDP per capita, 1990 international dollars',
+      note: 'Nearest observation within 30 years; each point names the year its value belongs to.',
+    },
   },
 ];
 

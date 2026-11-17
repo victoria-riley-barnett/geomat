@@ -21,7 +21,7 @@ const projectRoot = path.resolve(root, '..');
 const dataDir = path.join(projectRoot, 'public/data');
 const outFile = path.join(projectRoot, 'src/generated/geo-manifest.json');
 // Model property -> directory under public/data.
-const LAYER_DIRS = { boundaries: 'boundaries', capitals: 'capital' };
+const LAYER_DIRS = { boundaries: 'boundaries', gdp: 'gdp' };
 const EXTRA_DIRS = ['trade', 'urban', 'production'];
 
 function walkCoordinates(node, bbox) {
@@ -78,7 +78,7 @@ for (const dir of [...new Set([...Object.values(LAYER_DIRS), ...EXTRA_DIRS])]) {
 // that silently rendered an empty map.
 const problems = [];
 for (const period of periods) {
-  for (const layer of ['boundaries', 'capitals']) {
+  for (const layer of ['boundaries', 'gdp']) {
     const source = period[layer];
     if (!source.file) continue;
     const key = `${LAYER_DIRS[layer]}/${source.file}`;

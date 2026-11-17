@@ -10,7 +10,7 @@ export interface FileFacts {
 }
 
 export interface LayerView {
-  layer: 'boundaries' | 'capitals';
+  layer: 'boundaries' | 'gdp';
   file: string | null;
   kind: ProvenanceKind;
   source: string;
@@ -28,7 +28,7 @@ export interface PeriodView {
   label: string;
   summary: string;
   boundaries: LayerView;
-  capitals: LayerView;
+  gdp: LayerView;
 }
 
 const files = manifest.files as unknown as Record<string, FileFacts>;
@@ -36,13 +36,13 @@ const duplicates = manifest.duplicates as string[][];
 
 const LAYER_DIR: Record<LayerView['layer'], string> = {
   boundaries: 'boundaries',
-  capitals: 'capital',
+  gdp: 'gdp',
 };
 
-/** Boundaries keep 3 decimal places (~110 m); capitals 4 (~11 m). */
+/** Boundaries keep 3 decimal places (~110 m); gdp 4 (~11 m). */
 const PRECISION: Record<LayerView['layer'], number> = {
   boundaries: 3,
-  capitals: 4,
+  gdp: 4,
 };
 
 function identicalTo(key: string): string[] {
@@ -72,7 +72,7 @@ export function toView(period: Period): PeriodView {
     label: period.label,
     summary: period.summary,
     boundaries: layerView('boundaries', period.boundaries),
-    capitals: layerView('capitals', period.capitals),
+    gdp: layerView('gdp', period.gdp),
   };
 }
 
@@ -89,7 +89,7 @@ export function viewByYear(year: number): PeriodView | undefined {
 /** Look up a layer by its manifest key, e.g. "boundaries/1914" or "capital/1980". */
 export function layerViewByKey(key: string): LayerView | undefined {
   for (const period of periodViews) {
-    for (const layer of [period.boundaries, period.capitals]) {
+    for (const layer of [period.boundaries, period.gdp]) {
       if (layer.file && `${LAYER_DIR[layer.layer]}/${layer.file}` === key) return layer;
     }
   }

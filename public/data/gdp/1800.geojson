@@ -1,0 +1,187 @@
+{
+ "type": "FeatureCollection",
+ "note": "GDP per capita estimates (1990 int$), nearest observation within 30 years of 1800. Not an observation of 1800.",
+ "retrieved_at": "2026-11-16T23:53:21+00:00",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.1276,
+     51.5074
+    ]
+   },
+   "properties": {
+    "name": "London",
+    "country": "United Kingdom",
+    "iso3": "GBR",
+    "gdp_per_capita": 3343.0,
+    "source_year": 1800,
+    "source": "Maddison Project Database 2023, 1800"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.3522,
+     48.8566
+    ]
+   },
+   "properties": {
+    "name": "Paris",
+    "country": "France",
+    "iso3": "FRA",
+    "gdp_per_capita": 1659.6,
+    "source_year": 1800,
+    "source": "Maddison Project Database 2023, 1800"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     13.405,
+     52.52
+    ]
+   },
+   "properties": {
+    "name": "Berlin",
+    "country": "Germany",
+    "iso3": "DEU",
+    "gdp_per_capita": 1786.9,
+    "source_year": 1800,
+    "source": "Maddison Project Database 2023, 1800"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.4964,
+     41.9028
+    ]
+   },
+   "properties": {
+    "name": "Rome",
+    "country": "Italy",
+    "iso3": "ITA",
+    "gdp_per_capita": 2515.2,
+    "source_year": 1801,
+    "source": "Maddison Project Database 2023, 1801"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7038,
+     40.4168
+    ]
+   },
+   "properties": {
+    "name": "Madrid",
+    "country": "Spain",
+    "iso3": "ESP",
+    "gdp_per_capita": 1317.9,
+    "source_year": 1800,
+    "source": "Maddison Project Database 2023, 1800"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.9041,
+     52.3676
+    ]
+   },
+   "properties": {
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "iso3": "NLD",
+    "gdp_per_capita": 4184.5,
+    "source_year": 1800,
+    "source": "Maddison Project Database 2023, 1800"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.3517,
+     50.8503
+    ]
+   },
+   "properties": {
+    "name": "Brussels",
+    "country": "Belgium",
+    "iso3": "BEL",
+    "gdp_per_capita": 2358.0,
+    "source_year": 1812,
+    "source": "Maddison Project Database 2023, 1812"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.0122,
+     52.2297
+    ]
+   },
+   "properties": {
+    "name": "Warsaw",
+    "country": "Poland",
+    "iso3": "POL",
+    "gdp_per_capita": 902.0,
+    "source_year": 1800,
+    "source": "Maddison Project Database 2023, 1800"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.3738,
+     48.2082
+    ]
+   },
+   "properties": {
+    "name": "Vienna",
+    "country": "Austria",
+    "iso3": "AUT",
+    "gdp_per_capita": 1941.0,
+    "source_year": 1820,
+    "source": "Maddison Project Database 2023, 1820"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.0686,
+     59.3293
+    ]
+   },
+   "properties": {
+    "name": "Stockholm",
+    "country": "Sweden",
+    "iso3": "SWE",
+    "gdp_per_capita": 1366.0,
+    "source_year": 1800,
+    "source": "Maddison Project Database 2023, 1800"
+   }
+  }
+ ]
+}

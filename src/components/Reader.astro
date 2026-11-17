@@ -1,6 +1,6 @@
 ---
 import { formatBytes, type PeriodView } from '../lib/atlas-data';
-import { atomStats, atomsForPeriod } from '../lib/composition';
+import { atomsForPeriod } from '../lib/composition';
 import Provenance from './Provenance.astro';
 
 interface Props {
@@ -24,7 +24,7 @@ const { periods, activeSlug } = Astro.props;
           </p>
         </header>
 
-        <p class="eyebrow section-label">Composed from</p>
+        <p class="eyebrow section-label">Sources</p>
         <ol class="atoms">
           {atomsForPeriod(view.slug).map((atom) => (
             <li class="atom">
@@ -40,11 +40,6 @@ const { periods, activeSlug } = Astro.props;
             </li>
           ))}
         </ol>
-
-        <p class="licence">
-          Nothing here is written by the atlas. Text is quoted from {atomStats.source} under{' '}
-          {atomStats.license}; each card links the revision it came from.
-        </p>
 
         <section class="evidence-block" aria-label={`Data behind ${view.year}`}>
           <p class="eyebrow section-label">Data</p>
@@ -63,22 +58,21 @@ const { periods, activeSlug } = Astro.props;
               </dd>
             </div>
             <div class="evidence-row">
-              <dt>Capitals</dt>
+              <dt>GDP</dt>
               <dd>
-                {view.capitals.facts ? (
+                {view.gdp.facts ? (
                   <>
-                    <strong>{view.capitals.facts.features}</strong> points ·{' '}
-                    <Provenance kind={view.capitals.kind} identicalTo={view.capitals.identicalTo} />{' '}
-                    {view.capitals.source}
+                    <strong>{view.gdp.facts.features}</strong> points ·{' '}
+                    <Provenance kind={view.gdp.kind} identicalTo={view.gdp.identicalTo} />{' '}
+                    {view.gdp.source}
                   </>
                 ) : (
-                  'No geometry available'
+                  'No observation for this year'
                 )}
               </dd>
             </div>
           </dl>
           {view.boundaries.note && <p class="evidence-note">{view.boundaries.note}</p>}
-          {view.capitals.note && <p class="evidence-note">{view.capitals.note}</p>}
         </section>
 
         <a class="api-chip" href={`/api/period/${view.year}`}>

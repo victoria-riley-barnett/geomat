@@ -1,0 +1,133 @@
+{
+ "type": "FeatureCollection",
+ "note": "GDP per capita estimates (1990 int$), nearest observation within 30 years of 1450. Not an observation of 1450.",
+ "retrieved_at": "2026-11-16T23:53:21+00:00",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.1276,
+     51.5074
+    ]
+   },
+   "properties": {
+    "name": "London",
+    "country": "United Kingdom",
+    "iso3": "GBR",
+    "gdp_per_capita": 1683.0,
+    "source_year": 1450,
+    "source": "Maddison Project Database 2023, 1450"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.3522,
+     48.8566
+    ]
+   },
+   "properties": {
+    "name": "Paris",
+    "country": "France",
+    "iso3": "FRA",
+    "gdp_per_capita": 1522.1,
+    "source_year": 1450,
+    "source": "Maddison Project Database 2023, 1450"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     12.4964,
+     41.9028
+    ]
+   },
+   "properties": {
+    "name": "Rome",
+    "country": "Italy",
+    "iso3": "ITA",
+    "gdp_per_capita": 2530.0,
+    "source_year": 1451,
+    "source": "Maddison Project Database 2023, 1451"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7038,
+     40.4168
+    ]
+   },
+   "properties": {
+    "name": "Madrid",
+    "country": "Spain",
+    "iso3": "ESP",
+    "gdp_per_capita": 1419.7,
+    "source_year": 1450,
+    "source": "Maddison Project Database 2023, 1450"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.9041,
+     52.3676
+    ]
+   },
+   "properties": {
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "iso3": "NLD",
+    "gdp_per_capita": 2201.4,
+    "source_year": 1450,
+    "source": "Maddison Project Database 2023, 1450"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.0122,
+     52.2297
+    ]
+   },
+   "properties": {
+    "name": "Warsaw",
+    "country": "Poland",
+    "iso3": "POL",
+    "gdp_per_capita": 905.0,
+    "source_year": 1450,
+    "source": "Maddison Project Database 2023, 1450"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.0686,
+     59.3293
+    ]
+   },
+   "properties": {
+    "name": "Stockholm",
+    "country": "Sweden",
+    "iso3": "SWE",
+    "gdp_per_capita": 1557.0,
+    "source_year": 1450,
+    "source": "Maddison Project Database 2023, 1450"
+   }
+  }
+ ]
+}

@@ -64,7 +64,7 @@ export function needsGeometry(previous: AtlasState, next: AtlasState): boolean {
   if (previous.slug !== next.slug) return true;
   const woke = (key: OverlayKey): boolean =>
     next.overlays.includes(key) && !previous.overlays.includes(key);
-  return woke('boundaries') || woke('capitals');
+  return woke('boundaries') || woke('gdp');
 }
 
 export function isSameState(a: AtlasState, b: AtlasState): boolean {

@@ -11,7 +11,8 @@
     "preview": "pnpm build && wrangler dev",
     "check": "pnpm manifest && astro check",
     "test": "vitest run",
-    "deploy": "pnpm build && wrangler deploy"
+    "deploy": "pnpm build && wrangler deploy",
+    "gdp": "python3 scripts/fetch_gdp.py"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.8",
