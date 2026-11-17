@@ -412,6 +412,7 @@ function start(payload: Payload): void {
     }
     const readout = document.getElementById('period-readout');
     if (readout && view) readout.textContent = `${view.year} — ${view.label}`;
+    if (view) document.title = `${view.label} (${view.year}) — geomat`;
 
     for (const input of document.querySelectorAll<HTMLInputElement>('input[name="base"]')) {
       input.checked = input.value === state.base;
@@ -432,6 +433,15 @@ function start(payload: Payload): void {
   }
 
   function projectUrl(state: AtlasState): void {
+    const view = periodOf(state, payload.periods);
+    const query = new URLSearchParams(writeState(state, payload.periods));
+    // On a period page the path already names the year, so the query does not
+    // repeat it — and the path must follow the state, not lag behind it.
+    if (view && window.location.pathname.startsWith('/period/')) {
+      query.delete('period');
+      window.history.replaceState(null, '', `/period/${view.year}?${query}`);
+      return;
+    }
     window.history.replaceState(null, '', writeState(state, payload.periods));
   }
 
