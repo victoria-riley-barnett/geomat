@@ -1,7 +1,7 @@
 {
  "type": "FeatureCollection",
  "note": "GDP per capita estimates (1990 int$), nearest observation within 30 years of 1938. Not an observation of 1938.",
- "retrieved_at": "2026-11-16T23:53:21+00:00",
+ "retrieved_at": "2026-12-07T18:00:41+00:00",
  "features": [
   {
    "type": "Feature",
